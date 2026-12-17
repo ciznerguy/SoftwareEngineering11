@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור: טבלה ראשונה ב-MySQL</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5b5b66; --line:#d9d9e0; --accent:#1f5fa8; --soft:#f4f6f9; --warn:#a8461f; --ok:#1a7f37; }
+  body { font-family: Arial, "Segoe UI", sans-serif; color:var(--ink); background:#fff; max-width:860px; margin:0 auto; padding:32px 20px 60px; line-height:1.7; font-size:16px; }
+  h1 { font-size:30px; margin:0 0 6px; line-height:1.3; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:22px; margin:36px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); color:var(--accent); }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 18px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:right; vertical-align:top; }
+  th { background:var(--soft); }
+  table.data { direction:ltr; } table.data th, table.data td { text-align:left; }
+  code { font-family: Consolas, "Courier New", monospace; background:var(--soft); padding:1px 5px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+  pre { direction:ltr; text-align:left; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:14px; font-family: Consolas, "Courier New", monospace; font-size:14px; line-height:1.5; white-space:pre-wrap; }
+  .note { border-right:4px solid var(--warn); background:#fbf3ef; padding:10px 14px; margin:14px 0; }
+  .key { border:2px solid var(--accent); background:#eef3fa; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  .task { border:2px solid var(--ok); background:#eef7f0; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  a { color:var(--accent); }
+  @media print { pre, table, .note, .key, .task { break-inside:avoid; } .back { display:none; } }
+</style>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<p class="back"><a href="../index.html">→ חזרה לאתר הקורס</a></p>
+
+<h1>טבלה ראשונה ב-MySQL</h1>
+<p class="sub">הנדסת תוכנה כיתה יא · יחידה 2, שיעור 1</p>
+
+<div class="key"><b>בסוף השיעור</b> יהיה לכל פרויקט מסד נתונים עם טבלה אחת, ובה שורות אמיתיות שאפשר לשלוף.</div>
+
+<h2>למה צריך מסד נתונים</h2>
+<p>ביחידה 1 הקלדנו שם של שיר בדף. כשסוגרים את האתר הוא נעלם, כי הוא נשמר רק במשתנה. מסד נתונים שומר את המידע גם אחרי שהאתר נסגר.</p>
+
+<h2>מושגים</h2>
+<table>
+  <tr><th>מושג</th><th>מה זה</th><th>בדוגמה שלנו</th></tr>
+  <tr><td>טבלה</td><td>אוסף של פריטים מאותו סוג</td><td><code>Songs</code></td></tr>
+  <tr><td>שורה</td><td>פריט אחד</td><td>שיר אחד</td></tr>
+  <tr><td>עמודה</td><td>פרט מידע שיש לכל פריט</td><td><code>Title</code>, <code>Artist</code></td></tr>
+  <tr><td>טיפוס</td><td>איזה סוג מידע נשמר בעמודה</td><td><code>VARCHAR(100)</code> לטקסט, <code>INT</code> למספר שלם</td></tr>
+  <tr><td>מפתח ראשי</td><td>עמודה שמזהה כל שורה, בלי חזרות</td><td><code>Id</code></td></tr>
+</table>
+
+<h2>שלב 1: יוצרים מסד נתונים וטבלה</h2>
+<p>פותחים את MySQL Workbench, מתחברים, ופותחים חלון שאילתה חדש. מקלידים את הקוד ומריצים בלחיצה על סמל הברק.</p>
+<pre>CREATE DATABASE MixTapeDB;
+USE MixTapeDB;
+
+CREATE TABLE Songs (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    Title VARCHAR(100) NOT NULL,
+    Artist VARCHAR(100) NOT NULL,
+    Genre VARCHAR(50),
+    Seconds INT
+);</pre>
+<ul>
+  <li>ההגדרה <code>AUTO_INCREMENT</code> אומרת שהמסד ממספר את השורות לבד.</li>
+  <li>ההגדרה <code>NOT NULL</code> אומרת שחובה למלא את העמודה.</li>
+</ul>
+
+<h2>שלב 2: מוסיפים שורות</h2>
+<pre>INSERT INTO Songs (Title, Artist, Genre, Seconds)
+VALUES ('Shape of You', 'Ed Sheeran', 'Pop', 233),
+       ('Bohemian Rhapsody', 'Queen', 'Rock', 354);</pre>
+<p>את העמודה <code>Id</code> לא כותבים, כי המסד ממלא אותה. טקסט נכתב בין גרשים בודדים, ומספר בלי גרשים.</p>
+
+<h2>שלב 3: שולפים נתונים</h2>
+<pre>-- כל השורות וכל העמודות
+SELECT * FROM Songs;
+
+-- רק שירי רוק, ורק שתי עמודות
+SELECT Title, Artist FROM Songs WHERE Genre = 'Rock';
+
+-- מהשיר הארוך לקצר
+SELECT * FROM Songs ORDER BY Seconds DESC;</pre>
+<p>התוצאה של השאילתה הראשונה:</p>
+<div class="scroll"><table class="data">
+  <tr><th>Id</th><th>Title</th><th>Artist</th><th>Genre</th><th>Seconds</th></tr>
+  <tr><td>1</td><td>Shape of You</td><td>Ed Sheeran</td><td>Pop</td><td>233</td></tr>
+  <tr><td>2</td><td>Bohemian Rhapsody</td><td>Queen</td><td>Rock</td><td>354</td></tr>
+</table></div>
+
+<div class="note"><b>טעויות נפוצות</b>
+<ul>
+  <li><b>הודעה שלא נבחר מסד נתונים:</b> שכחנו להריץ את השורה <code>USE MixTapeDB;</code></li>
+  <li><b>הודעה שהטבלה כבר קיימת:</b> הרצנו את <code>CREATE TABLE</code> פעם שנייה. מסמנים עם העכבר רק את השורות שרוצים להריץ.</li>
+  <li><b>חסר נקודה ופסיק:</b> כל פקודה מסתיימת ב-<code>;</code></li>
+</ul>
+</div>
+
+<h2>עבודה עצמית: הטבלה של הפרויקט האישי</h2>
+<div class="task">
+<ol>
+  <li>לבחור את הטבלה המרכזית של הפרויקט האישי (לא שירים).</li>
+  <li>לתכנן על דף: אילו עמודות יש בה, ומה הטיפוס של כל אחת. העמודה הראשונה היא <code>Id</code>.</li>
+  <li>ליצור מסד נתונים חדש עם שם שמתאים לפרויקט, ובתוכו את הטבלה.</li>
+  <li>להוסיף 5 שורות.</li>
+  <li>לכתוב 3 שאילתות: כל השורות, סינון עם <code>WHERE</code>, ומיון עם <code>ORDER BY</code>.</li>
+  <li>לשמור את הקוד בקובץ <code>database.sql</code> בתיקיית הפרויקט, ולעשות <code>commit</code>.</li>
+</ol>
+</div>
+
+<h2>למי שסיים</h2>
+<pre>UPDATE Songs SET Genre = 'Classic Rock' WHERE Id = 2;
+
+DELETE FROM Songs WHERE Id = 1;</pre>
+<p>שאלה למחשבה: מה היה קורה בלי השורה של <code>WHERE</code>?</p>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך יחידה 1: חזרה על Blazor</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5b5b66; --line:#d9d9e0; --accent:#1f5fa8; --soft:#f4f6f9; --warn:#a8461f; --ok:#1a7f37; }
+  body { font-family: Arial, "Segoe UI", sans-serif; color:var(--ink); background:#fff; max-width:860px; margin:0 auto; padding:32px 20px 60px; line-height:1.7; font-size:16px; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:22px; margin:36px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); color:var(--accent); }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 18px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:right; vertical-align:top; }
+  th { background:var(--soft); }
+  code { font-family: Consolas, "Courier New", monospace; background:var(--soft); padding:1px 5px; border-radius:4px; direction:ltr; unicode-bidi:embed; }
+  pre { direction:ltr; text-align:left; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:14px; font-family: Consolas, "Courier New", monospace; font-size:14px; line-height:1.5; white-space:pre-wrap; }
+  .note { border-right:4px solid var(--warn); background:#fbf3ef; padding:10px 14px; margin:14px 0; }
+  .key { border:2px solid var(--accent); background:#eef3fa; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  .task { border-right:4px solid var(--ok); background:#eef7f0; padding:10px 14px; margin:14px 0; }
+  a { color:var(--accent); }
+  @media print { pre, table, .note, .key, .task { break-inside:avoid; } }
+</style>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<p class="back"><a href="../index.html">→ חזרה לאתר הקורס</a></p>
+
+<h1>מדריך יחידה 1: חזרה על Blazor</h1>
+<p class="sub">הנדסת תוכנה כיתה יא · פרויקט מלווה MixTape</p>
+
+<p>ביחידה הזו נפתח פרויקט חדש, ונחזור על הבסיס של Blazor: תחביר Razor, קלט מהמשתמש, אירועים וניתוב בין דפים. בסוף היחידה יהיה לכם פרויקט שרץ, עם כמה דפים שעוד לא מחוברים לבסיס הנתונים. החיבור ל-MySQL יגיע ביחידות 2 ו-3.</p>
+<p>סביבת העבודה שלנו היא <b>Visual Studio 2026</b>, עם <b><bdi dir="ltr">.NET 10</bdi></b>. כל ההוראות במדריכים מתאימות לגרסה הזו.</p>
+<div class="key"><b>הפרויקט שלכם:</b> כל תלמיד יוצר פרויקט חדש משלו, ולא ממשיך פרויקט משנה שעברה. הרעיון של הפרויקט צריך להיות מקורי ושלכם. MixTape הוא פרויקט הדוגמה בלבד: במדריך רואים איך כל שלב נעשה ב-MixTape, ואתם עושים את אותו שלב בפרויקט שלכם, לפי הנושא שבחרתם.</div>
+
+<table>
+  <tr><th>שלב</th><th>מה עושים</th></tr>
+  <tr><td>1</td><td>יצירת פרויקט Blazor Server חדש משלכם</td></tr>
+  <tr><td>2</td><td>סיור בקבצים ויצירת תיקיות השכבות</td></tr>
+  <tr><td>3</td><td>תחביר Razor: דף אודות</td></tr>
+  <tr><td>4</td><td>קלט מהמשתמש: דף תצוגה מקדימה של שיר</td></tr>
+  <tr><td>5</td><td>אירועים: כפתורים שמפעילים קוד</td></tr>
+  <tr><td>6</td><td>ניתוב: מעבר בין דפים והעברת פרמטר בכתובת</td></tr>
+  <tr><td>7</td><td>תרגיל מסכם</td></tr>
+</table>
+
+<h2>שלב 1: יצירת הפרויקט</h2>
+<ol>
+  <li>פותחים את Visual Studio 2026 ובוחרים <b>Create a new project</b>.</li>
+  <li>מחפשים את התבנית <b>Blazor Web App</b> ובוחרים בה.</li>
+  <li>בשם הפרויקט כותבים את שם הפרויקט שלכם (בדוגמה: <code>MixTape</code>), ובוחרים תיקייה לשמירה.</li>
+  <li>במסך ההגדרות בוחרים:</li>
+</ol>
+<table>
+  <tr><th>הגדרה</th><th>מה בוחרים</th><th>למה</th></tr>
+  <tr><td>Framework</td><td><code>.NET 10.0</code></td><td>הגרסה שאיתה עובדים השנה</td></tr>
+  <tr><td>Authentication type</td><td><code>None</code></td><td>את הכניסה למערכת נבנה בעצמנו ביחידה 5</td></tr>
+  <tr><td>Configure for HTTPS</td><td>מסומן</td><td>תקשורת מוצפנת</td></tr>
+  <tr><td>Interactive render mode</td><td><code>Server</code></td><td>הקוד שלנו רץ בשרת</td></tr>
+  <tr><td>Interactivity location</td><td><code>Global</code></td><td>כל הדפים מגיבים ללחיצות בלי הגדרה נוספת בכל דף</td></tr>
+  <tr><td>Include sample pages</td><td>מסומן</td><td>נקבל תפריט צד ועיצוב בסיסי מוכן</td></tr>
+</table>
+<p>לוחצים <b>Create</b>, ומריצים עם <b>F5</b>. אמור להיפתח דפדפן עם האתר, תפריט בצד ושלושה דפים: Home, Counter ו-Weather.</p>
+
+<h2>שלב 2: סיור בקבצים</h2>
+<table>
+  <tr><th>קובץ או תיקייה</th><th>מה יש בו</th></tr>
+  <tr><td><code>Program.cs</code></td><td>נקודת ההתחלה. כאן השרת מוקם ומוגדרים השירותים של האתר</td></tr>
+  <tr><td><code>Components/App.razor</code></td><td>דף השורש. כל דף באתר נטען בתוכו</td></tr>
+  <tr><td><code>Components/Routes.razor</code></td><td>מנהל הניתוב: לפי הכתובת הוא בוחר איזה דף להציג</td></tr>
+  <tr><td><code>Components/Layout/MainLayout.razor</code></td><td>המסגרת הקבועה של האתר. הדף הנוכחי מוצג במקום <code>@Body</code></td></tr>
+  <tr><td><code>Components/Layout/NavMenu.razor</code></td><td>תפריט הצד</td></tr>
+  <tr><td><code>Components/Pages</code></td><td>הדפים של האתר</td></tr>
+  <tr><td><code>Components/_Imports.razor</code></td><td>שורות <code>@using</code> שתקפות לכל הדפים</td></tr>
+  <tr><td><code>wwwroot</code></td><td>קבצים סטטיים: עיצוב (CSS), תמונות, Bootstrap</td></tr>
+  <tr><td><code>appsettings.json</code></td><td>הגדרות האתר. כאן נשמור בהמשך את פרטי החיבור ל-MySQL</td></tr>
+</table>
+<h3>תיקיות השכבות</h3>
+<p>כל השכבות של MixTape יהיו בתוך הפרויקט הזה, כל שכבה בתיקייה משלה. לוחצים קליק ימני על הפרויקט, <b>Add</b>, <b>New Folder</b>, ויוצרים שלוש תיקיות:</p>
+<pre>MixTape/
+  Models/        מחלקות הנתונים (יחידה 3)
+  Data/          הגישה לבסיס הנתונים (יחידה 3)
+  Controllers/   ה-API (יחידה 4)
+  Components/    הדפים, כבר קיימת</pre>
+<p>בינתיים התיקיות ריקות. חשוב שיהיו שם מההתחלה, כדי שנזכור איפה כל דבר יושב.</p>
+
+<h2>שלב 3: תחביר Razor</h2>
+<p>דף Razor הוא קובץ <code>.razor</code> שמשלב HTML עם קוד C#. הסימן <code>@</code> אומר: מכאן מתחיל קוד C#.</p>
+<p>בתיקייה <code>Components/Pages</code> יוצרים דף חדש: קליק ימני, <b>Add</b>, <b>Razor Component</b>, ובשם כותבים <code>About.razor</code>.</p>
+<pre>@page "/about"
+
+&lt;PageTitle&gt;אודות&lt;/PageTitle&gt;
+
+&lt;h1&gt;אודות @siteName&lt;/h1&gt;
+&lt;p&gt;התאריך היום: @DateTime.Now.ToShortDateString()&lt;/p&gt;
+
+@if (isOpen)
+{
+    &lt;p&gt;ההרשמה לאתר פתוחה&lt;/p&gt;
+}
+else
+{
+    &lt;p&gt;ההרשמה לאתר סגורה&lt;/p&gt;
+}
+
+&lt;p&gt;
+    @for (int i = 1; i &lt;= 5; i++)
+    {
+        &lt;span&gt;⭐&lt;/span&gt;
+    }
+&lt;/p&gt;
+
+@code {
+    private string siteName = "MixTape";
+    private bool isOpen = true;
+}</pre>
+<table>
+  <tr><th>מה בקוד</th><th>מה זה עושה</th></tr>
+  <tr><td><code>@page "/about"</code></td><td>הכתובת של הדף. בלי השורה הזו אי אפשר להגיע לדף מהדפדפן</td></tr>
+  <tr><td><code>@siteName</code></td><td>מציג את הערך של המשתנה בתוך ה-HTML</td></tr>
+  <tr><td><code>@if</code> / <code>else</code></td><td>מציג חלק מהדף רק כשתנאי מתקיים</td></tr>
+  <tr><td><code>@for</code></td><td>חוזר על HTML כמה פעמים</td></tr>
+  <tr><td><code>@code { }</code></td><td>החלק של C# בדף: משתנים ופעולות</td></tr>
+</table>
+<p>כדי שהדף יופיע בתפריט, פותחים את <code>NavMenu.razor</code> ומוסיפים פריט, בדיוק כמו הפריטים שכבר שם:</p>
+<pre>&lt;div class="nav-item px-3"&gt;
+    &lt;NavLink class="nav-link" href="about"&gt;
+        אודות
+    &lt;/NavLink&gt;
+&lt;/div&gt;</pre>
+<div class="task"><b>נסו:</b> שנו את <code>isOpen</code> ל-<code>false</code>, הריצו שוב ובדקו שההודעה מתחלפת. שנו את הלולאה כך שתציג 3 כוכבים.</div>
+
+<h2>שלב 4: קלט מהמשתמש</h2>
+<p>יוצרים דף חדש <code>SongPreview.razor</code>. בדף יש שדות לשיר חדש, ומתחתם כרטיס שמציג את מה שהוקלד.</p>
+<pre>@page "/song-preview"
+
+&lt;PageTitle&gt;שיר חדש&lt;/PageTitle&gt;
+
+&lt;h1&gt;שיר חדש&lt;/h1&gt;
+
+&lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;שם השיר&lt;/label&gt;
+    &lt;input class="form-control" @bind="title" @bind:event="oninput" /&gt;
+&lt;/div&gt;
+
+&lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;אמן&lt;/label&gt;
+    &lt;input class="form-control" @bind="artist" /&gt;
+&lt;/div&gt;
+
+&lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;ז'אנר&lt;/label&gt;
+    &lt;select class="form-select" @bind="genre"&gt;
+        &lt;option value=""&gt;בחרו ז'אנר&lt;/option&gt;
+        &lt;option value="פופ"&gt;פופ&lt;/option&gt;
+        &lt;option value="רוק"&gt;רוק&lt;/option&gt;
+        &lt;option value="היפ הופ"&gt;היפ הופ&lt;/option&gt;
+    &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;אורך בשניות&lt;/label&gt;
+    &lt;input type="number" class="form-control" @bind="seconds" /&gt;
+&lt;/div&gt;
+
+&lt;div class="card p-3 mb-3"&gt;
+    &lt;h4&gt;@title&lt;/h4&gt;
+    &lt;p&gt;@artist, @genre, @seconds שניות&lt;/p&gt;
+&lt;/div&gt;
+
+@code {
+    private string title = "";
+    private string artist = "";
+    private string genre = "";
+    private int seconds;
+}</pre>
+<table>
+  <tr><th>מה בקוד</th><th>מה זה עושה</th></tr>
+  <tr><td><code>@bind="title"</code></td><td>מחבר את השדה למשתנה בשני הכיוונים: מה שמוקלד נכנס למשתנה, ושינוי במשתנה מופיע בשדה</td></tr>
+  <tr><td><code>@bind:event="oninput"</code></td><td>מעדכן את המשתנה בכל הקשה. בלי זה העדכון קורה רק כשיוצאים מהשדה</td></tr>
+  <tr><td><code>type="number"</code> עם משתנה <code>int</code></td><td>Blazor ממיר את הטקסט למספר בעצמו</td></tr>
+  <tr><td><code>class="form-control"</code></td><td>עיצוב של Bootstrap, שכבר כלול בפרויקט</td></tr>
+</table>
+<div class="task"><b>נסו:</b> הקלידו שם שיר וראו שהכרטיס מתעדכן בכל אות. הקלידו אמן, ושימו לב שהוא מתעדכן רק אחרי שיוצאים מהשדה. מה ההבדל בקוד?</div>
+
+<h2>שלב 5: אירועים</h2>
+<p>אירוע הוא משהו שהמשתמש עושה: לחיצה, הקלדה, בחירה מרשימה. ב-Blazor מחברים אירוע לפעולה ב-C# עם <code>@onclick</code>, ‏<code>@onchange</code> וכדומה.</p>
+<p>מוסיפים לדף <code>SongPreview.razor</code>, מתחת לכרטיס:</p>
+<pre>&lt;button class="btn btn-primary" @onclick="CheckSong"&gt;בדיקה&lt;/button&gt;
+&lt;button class="btn btn-secondary" @onclick="Clear"&gt;ניקוי&lt;/button&gt;
+
+&lt;p class="mt-3"&gt;@message&lt;/p&gt;</pre>
+<p>ובתוך <code>@code</code>:</p>
+<pre>private string message = "";
+
+private void CheckSong()
+{
+    if (title == "" || artist == "")
+    {
+        message = "יש למלא שם שיר ושם אמן";
+    }
+    else if (seconds &lt;= 0)
+    {
+        message = "אורך השיר חייב להיות גדול מאפס";
+    }
+    else
+    {
+        message = "השיר " + title + " של " + artist + " מוכן להוספה";
+    }
+}
+
+private void Clear()
+{
+    title = "";
+    artist = "";
+    genre = "";
+    seconds = 0;
+    message = "";
+}</pre>
+<h3>אירוע שמעביר ערך</h3>
+<p>לפעמים רוצים שכמה כפתורים יפעילו אותה פעולה עם ערך שונה. כותבים את הקריאה כביטוי למבדא, עם <code>() =&gt;</code>:</p>
+<pre>&lt;p&gt;דירוג: @rating&lt;/p&gt;
+&lt;button class="btn btn-outline-warning" @onclick="() =&gt; SetRating(1)"&gt;1&lt;/button&gt;
+&lt;button class="btn btn-outline-warning" @onclick="() =&gt; SetRating(3)"&gt;3&lt;/button&gt;
+&lt;button class="btn btn-outline-warning" @onclick="() =&gt; SetRating(5)"&gt;5&lt;/button&gt;</pre>
+<pre>private int rating;
+
+private void SetRating(int value)
+{
+    rating = value;
+}</pre>
+<div class="note"><b>הכפתורים לא מגיבים?</b> בדקו שבשלב 1 בחרתם <code>Interactivity location: Global</code>. בקובץ <code>App.razor</code> צריך להופיע <code>&lt;Routes @rendermode="InteractiveServer" /&gt;</code>.</div>
+
+<h2>שלב 6: ניתוב</h2>
+<h3>פרמטר בכתובת</h3>
+<p>יוצרים דף <code>SongDetails.razor</code>. הדף מקבל את מספר השיר מתוך הכתובת, למשל <code>/song/7</code>:</p>
+<pre>@page "/song/{Id:int}"
+
+&lt;PageTitle&gt;פרטי שיר&lt;/PageTitle&gt;
+
+&lt;h1&gt;שיר מספר @Id&lt;/h1&gt;
+&lt;p&gt;ביחידה 3 נשלוף את פרטי השיר הזה מבסיס הנתונים.&lt;/p&gt;
+
+&lt;a href="song-preview"&gt;חזרה לשיר חדש&lt;/a&gt;
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+}</pre>
+<table>
+  <tr><th>מה בקוד</th><th>מה זה עושה</th></tr>
+  <tr><td><code>{Id:int}</code></td><td>החלק הזה בכתובת נכנס לתכונה <code>Id</code>. התוספת <code>:int</code> מקבלת רק מספרים, וכתובת כמו <code>/song/abc</code> לא תגיע לדף</td></tr>
+  <tr><td><code>[Parameter]</code></td><td>מסמן שהתכונה מקבלת ערך מבחוץ, כאן מהכתובת</td></tr>
+  <tr><td><code>&lt;a href="..."&gt;</code></td><td>קישור רגיל לדף אחר באתר</td></tr>
+</table>
+<h3>מעבר לדף מתוך הקוד</h3>
+<p>כדי לעבור לדף אחר מתוך פעולה ב-C#, משתמשים ב-<code>NavigationManager</code>. מוסיפים בראש <code>SongPreview.razor</code>, מתחת ל-<code>@page</code>:</p>
+<pre>@inject NavigationManager Navigation</pre>
+<p>זו שורה קבועה: כך מקבלים בדף את הכלי שמעביר בין דפים. מוסיפים לדף:</p>
+<pre>&lt;div class="mt-4"&gt;
+    &lt;label class="form-label"&gt;מעבר לשיר מספר&lt;/label&gt;
+    &lt;input type="number" class="form-control mb-2" @bind="songId" /&gt;
+    &lt;button class="btn btn-success" @onclick="GoToSong"&gt;מעבר&lt;/button&gt;
+&lt;/div&gt;</pre>
+<pre>private int songId;
+
+private void GoToSong()
+{
+    Navigation.NavigateTo("song/" + songId);
+}</pre>
+<div class="task"><b>נסו:</b> כתבו בשורת הכתובת <code>/song/12</code>, ואחר כך <code>/song/abc</code>. מה קורה בכל אחד מהמקרים?</div>
+
+<h2>שלב 7: תרגיל מסכם</h2>
+<div class="key">
+<p>התרגיל כתוב לפי MixTape. בפרויקט שלכם בנו דף מקביל לנושא שבחרתם.</p>
+<p>צרו דף <code>PlaylistPreview.razor</code> בכתובת <code>/playlist-preview</code>, והוסיפו אותו לתפריט. בדף:</p>
+<ol>
+  <li>שדות לשם הפלייליסט ולתיאור שלו.</li>
+  <li>כרטיס שמציג את השם והתיאור בזמן ההקלדה.</li>
+  <li>כפתור "בדיקה" שמציג הודעה מתאימה כשהשם ריק, או כשהוא קצר מ-3 תווים.</li>
+  <li>כפתור "ניקוי" שמרוקן את השדות.</li>
+  <li>דף <code>PlaylistDetails.razor</code> בכתובת <code>/playlist/{Id:int}</code>, וכפתור שעובר אליו עם מספר שהמשתמש הקליד.</li>
+</ol>
+</div>
+
+<h2>מה הלאה</h2>
+<p>ביחידה 2 ניצור ב-MySQL את הטבלאות של MixTape: משתמשים, שירים, פלייליסטים והטבלה המקשרת, ונכתוב עליהן שאילתות.</p>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נספח: קישור נתונים (Binding)</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5b5b66; --line:#d9d9e0; --accent:#1f5fa8; --soft:#f4f6f9; --warn:#a8461f; --ok:#1a7f37; }
+  body { font-family: Arial, "Segoe UI", sans-serif; color:var(--ink); background:#fff; max-width:860px; margin:0 auto; padding:32px 20px 60px; line-height:1.7; font-size:16px; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:22px; margin:36px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); color:var(--accent); }
+  h3 { font-size:18px; margin:24px 0 8px; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 18px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:right; vertical-align:top; }
+  th { background:var(--soft); }
+  code { font-family: Consolas, "Courier New", monospace; background:var(--soft); padding:1px 5px; border-radius:4px; direction:ltr; unicode-bidi:embed; }
+  pre { direction:ltr; text-align:left; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:14px; font-family: Consolas, "Courier New", monospace; font-size:14px; line-height:1.5; white-space:pre-wrap; }
+  .note { border-right:4px solid var(--warn); background:#fbf3ef; padding:10px 14px; margin:14px 0; }
+  .key { border:2px solid var(--accent); background:#eef3fa; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  a { color:var(--accent); }
+  @media print { pre, table, .note, .key { break-inside:avoid; } }
+</style>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<p class="back"><a href="../index.html">→ חזרה לאתר הקורס</a></p>
+
+<h1>נספח: קישור נתונים (Binding)</h1>
+<p class="sub">הנדסת תוכנה כיתה יא · פגשנו ביחידה 1</p>
+
+<h2>מה זה Binding</h2>
+<p>Binding, או בעברית קישור נתונים, הוא חיבור קבוע בין משתנה בקוד לבין רכיב בדף. ברגע שיש חיבור כזה, לא צריך להעביר ערכים ביד בין הקוד לבין המסך. Blazor דואג שהם יהיו תמיד זהים.</p>
+<p>יש שני סוגים:</p>
+<table>
+  <tr><th>סוג</th><th>איך כותבים</th><th>מה קורה</th></tr>
+  <tr><td>קישור חד כיווני</td><td><code>&lt;h4&gt;@title&lt;/h4&gt;</code></td><td>הערך של המשתנה מוצג בדף. כשהמשתנה משתנה, גם התצוגה משתנה</td></tr>
+  <tr><td>קישור דו כיווני</td><td><code>&lt;input @bind="title" /&gt;</code></td><td>גם הכיוון ההפוך: מה שהמשתמש מקליד נכנס ישר למשתנה</td></tr>
+</table>
+
+<h2>איך עשו את זה בעבר</h2>
+<p>לפני שהיה קישור נתונים, המתכנת היה צריך לעשות הכל בעצמו. כך נראה דף פשוט ב-JavaScript, שמציג את שם השיר שהוקלד:</p>
+<pre>&lt;input id="titleBox" /&gt;
+&lt;button onclick="showTitle()"&gt;הצג&lt;/button&gt;
+&lt;h4 id="titleView"&gt;&lt;/h4&gt;
+
+&lt;script&gt;
+function showTitle() {
+    // 1. למצוא את השדה ולקרוא ממנו את הטקסט
+    let title = document.getElementById("titleBox").value;
+
+    // 2. למצוא את הכותרת ולכתוב לתוכה את הטקסט
+    document.getElementById("titleView").innerText = title;
+}
+&lt;/script&gt;</pre>
+<p>ובתוכנה חלונאית (Windows Forms) בשפת C#, אותו רעיון:</p>
+<pre>private void btnShow_Click(object sender, EventArgs e)
+{
+    string title = txtTitle.Text;   // קריאה מהשדה
+    lblTitle.Text = title;          // כתיבה לתווית
+}</pre>
+<p>בשתי הדוגמאות המתכנת אחראי לכל העברה: לקרוא מהשדה, לשמור במשתנה ולכתוב חזרה למסך. בכל מקום שבו שוכחים לעדכן, המסך מציג מידע ישן.</p>
+
+<h2>למה זה מועיל</h2>
+<ul>
+  <li><b>פחות קוד.</b> אין <code>getElementById</code>, אין קריאה וכתיבה ידנית. שורה אחת של <code>@bind</code> מחליפה אותן.</li>
+  <li><b>מקור אמת אחד.</b> המשתנה הוא המידע. המסך רק מציג אותו, ולכן הם לא יכולים להיות שונים.</li>
+  <li><b>פחות באגים.</b> אי אפשר לשכוח לעדכן את המסך, כי העדכון קורה לבד.</li>
+  <li><b>המרת טיפוסים אוטומטית.</b> שדה מספר שמקושר למשתנה <code>int</code> מומר למספר בלי <code>int.Parse</code>.</li>
+  <li><b>קוד שקל לקרוא.</b> מסתכלים על השדה ורואים מיד לאיזה משתנה הוא שייך.</li>
+</ul>
+
+<h2>איך עובדים עם זה</h2>
+<h3>קישור דו כיווני בסיסי</h3>
+<pre>&lt;input class="form-control" @bind="artist" /&gt;
+&lt;p&gt;האמן שנבחר: @artist&lt;/p&gt;
+
+@code {
+    private string artist = "";
+}</pre>
+<p>ברירת המחדל: המשתנה מתעדכן כשהמשתמש <b>יוצא מהשדה</b>, או לוחץ Enter.</p>
+
+<h3>עדכון בכל הקשה</h3>
+<pre>&lt;input class="form-control" @bind="title" @bind:event="oninput" /&gt;</pre>
+<p>מתאים לחיפוש תוך כדי הקלדה, או לתצוגה מקדימה שמתעדכנת בכל אות.</p>
+
+<h3>קישור לסוגים שונים של שדות</h3>
+<table>
+  <tr><th>שדה בדף</th><th>טיפוס המשתנה</th><th>דוגמה</th></tr>
+  <tr><td>תיבת טקסט</td><td><code>string</code></td><td><code>&lt;input @bind="title" /&gt;</code></td></tr>
+  <tr><td>שדה מספר</td><td><code>int</code></td><td><code>&lt;input type="number" @bind="seconds" /&gt;</code></td></tr>
+  <tr><td>תיבת סימון</td><td><code>bool</code></td><td><code>&lt;input type="checkbox" @bind="isFavorite" /&gt;</code></td></tr>
+  <tr><td>רשימה נפתחת</td><td><code>string</code></td><td><code>&lt;select @bind="genre"&gt;...&lt;/select&gt;</code></td></tr>
+  <tr><td>תאריך</td><td><code>DateTime</code></td><td><code>&lt;input type="date" @bind="releaseDate" /&gt;</code></td></tr>
+</table>
+
+<h3>להפעיל פעולה אחרי שהערך השתנה</h3>
+<p>לפעמים רוצים שקוד ירוץ מיד אחרי שהמשתמש שינה ערך. למשל, לסנן את רשימת השירים כשמחליפים ז'אנר. לשם כך יש <code>@bind:after</code>:</p>
+<pre>&lt;select class="form-select" @bind="genre" @bind:after="FilterSongs"&gt;
+    &lt;option value=""&gt;כל הז'אנרים&lt;/option&gt;
+    &lt;option value="פופ"&gt;פופ&lt;/option&gt;
+    &lt;option value="רוק"&gt;רוק&lt;/option&gt;
+&lt;/select&gt;
+
+@code {
+    private string genre = "";
+
+    private void FilterSongs()
+    {
+        // כאן הקוד שמסנן את הרשימה לפי genre
+    }
+}</pre>
+
+<h3>קישור לתכונה של אובייקט</h3>
+<p>ביחידה 3 תהיה לנו מחלקה <code>Song</code>. אפשר לקשר שדה ישירות לתכונה של אובייקט, וכך כל הטופס ממלא אובייקט אחד:</p>
+<pre>&lt;input class="form-control" @bind="newSong.Title" /&gt;
+&lt;input class="form-control" @bind="newSong.Artist" /&gt;
+
+@code {
+    private Song newSong = new Song();
+}</pre>
+
+<div class="note"><b>טעויות נפוצות</b>
+<ul>
+  <li><b>הקישור לא עובד בכלל:</b> הדף לא אינטראקטיבי. בדקו שבפרויקט הוגדר <code>Interactivity location: Global</code> (מדריך יחידה 1, שלב 1).</li>
+  <li><b>כתבו <code>value="@title"</code> במקום <code>@bind="title"</code>:</b> זה קישור חד כיווני. המסך מציג את המשתנה, אבל מה שמקלידים לא נכנס אליו.</li>
+  <li><b>שדה מספר שהמשתמש מחק:</b> משתנה <code>int</code> לא יכול להיות ריק, ו-Blazor מחזיר את הערך הקודם. אם רוצים לאפשר ערך ריק, משתמשים ב-<code>int?</code>.</li>
+</ul>
+</div>
+
+<div class="key"><b>לסיכום:</b> בעבר המתכנת העביר ערכים בין המסך לקוד ביד. עם Binding מגדירים פעם אחת את החיבור בין השדה למשתנה, ו-Blazor שומר עליהם זהים כל הזמן.</div>
+
+</body>
+</html>

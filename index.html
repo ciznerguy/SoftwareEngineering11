@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הנדסת תוכנה, כיתה י"א</title>
+<meta name="description" content="שיעורים, מדריכים ונספחים לקורס הנדסת תוכנה בכיתה י&quot;א, עם פרויקט הדוגמה MixTape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- את התוכן של האתר מעדכנים בקובץ content.js ולא כאן -->
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f3b;--muted:#5d647f;--line:#e3e6f0;--brand:#5b4bdb;--brand2:#14b8a6;--hot:#f59e0b;--code:#eef0fa;--shadow:0 6px 24px rgba(40,40,100,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c33;--ink:#eceefb;--muted:#9aa2c4;--line:#2a2f52;--brand:#8b7dff;--brand2:#2dd4bf;--code:#232850;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,#3b2fb5,#5b4bdb 45%,#14b8a6);color:#fff;padding:64px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero .wrap>*:not(.deco){position:relative;z-index:1}
+.deco{position:absolute;left:16px;top:-20px;display:flex;align-items:center;direction:ltr;z-index:0;pointer-events:none}
+.deco i{font:800 230px/1 'JetBrains Mono',monospace;font-style:normal;color:rgba(255,255,255,.13)}
+.deco img{height:112px;width:auto;margin:0 -6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+@media (max-width:640px){.deco{position:static;margin:-8px 0 6px}.deco i{font-size:100px}.deco img{height:52px}}
+.hero small{opacity:.85;font-weight:500;letter-spacing:.3px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:8px 0 12px;font-weight:800}
+.hero p{max-width:640px;font-size:18px;opacity:.93;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta a{padding:12px 22px;border-radius:12px;font-weight:700;background:#fff;color:#3b2fb5}
+.cta a.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:-48px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.stat b{display:block;font-size:34px;color:var(--brand);font-weight:800;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+nav.chips{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:28px}
+nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;align-items:center}
+nav.chips span{color:var(--muted);font-size:14px;white-space:nowrap;margin-inline-end:4px}
+nav.chips a{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-weight:700}
+nav.chips a.exam{width:auto;padding:0 14px;white-space:nowrap}
+nav.chips a:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+h2{font-size:28px;margin:48px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;scroll-margin-top:70px}
+.chapter header{display:flex;gap:14px;align-items:center}
+.num{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}
+.chapter h3{margin:0;font-size:20px;line-height:1.3}
+.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:99px;background:var(--code);color:var(--muted);font-weight:500}
+.badge.hot{background:color-mix(in srgb,var(--hot) 20%,transparent);color:var(--hot);font-weight:700}
+.points{margin:0;padding-inline-start:20px;color:var(--muted);font-size:15px}
+details{border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:15px}
+.examples{list-style:none;margin:0;padding:0 0 10px;display:flex;flex-direction:column;gap:8px}
+.examples li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.examples .n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--code);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--brand)}
+.examples code{display:block;direction:ltr;text-align:left;font:500 12px 'JetBrains Mono',monospace;color:var(--muted)}
+.chapter footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.btn{padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;background:var(--brand);color:#fff}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.gradeband{margin:44px 0 18px;padding:16px 22px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 18%,var(--card)),var(--card));border:1px solid var(--hot);border-inline-start:8px solid var(--hot);box-shadow:var(--shadow)}
+.gradeband h3{margin:0;font-size:22px}
+.gradeband p{margin:2px 0 0;color:var(--muted)}
+.rec{margin:0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand2) 14%,var(--card));border:1px solid var(--brand2);font-size:14px;line-height:1.55}
+.rec a{color:var(--brand);font-weight:700;text-decoration:underline}
+.tasksrow{background:color-mix(in srgb,var(--hot) 12%,var(--card));border:1px solid var(--hot);border-radius:14px;padding:8px 10px}
+.tasksrow>b{display:block;font-size:14px;margin-bottom:6px}
+.tasksrow>div{display:flex;gap:6px}
+.tasksrow .btn{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;padding:6px 4px;font-size:12.5px;border-radius:9px}
+@media (max-width:360px){.tasksrow .btn{font-size:11px;padding:6px 1px}}
+.chapter .lower{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.chapter .lower footer{margin-top:0}
+.tasksrow.ph{visibility:hidden}
+.btn.copy{border:0;cursor:pointer;font-family:inherit}
+.chapter footer{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.chapter footer .btn{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:8px 6px;white-space:nowrap;min-width:0}
+.chapter footer .btn.wide{grid-column:1/-1}
+.runsteps{margin:0 0 10px;padding-inline-start:20px;font-size:14px;color:var(--muted)}
+.runsteps a{color:var(--brand);font-weight:700}
+.btn.quiz{background:var(--brand2);color:#04332e}
+.btn.task{background:var(--hot);color:#2a1d00}
+.btn:hover{filter:brightness(1.1)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;margin-bottom:8px}
+pre{direction:ltr;text-align:left;background:#10132b;color:#d7dcff;border-radius:12px;padding:14px 16px;overflow-x:auto;font:500 14px/1.6 'JetBrains Mono',monospace;margin:10px 0 0}
+.note{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--brand2);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
+.note ul{margin:6px 0 0;padding-inline-start:20px;color:var(--muted)}
+footer.site{margin:60px 0 0;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:14px}
+footer.site a{color:var(--brand);font-weight:700}
+
+/* תוספות לאתר הזה */
+.hero p{max-width:470px}
+@media (prefers-color-scheme:light){.badge.hot{color:#92500a}}
+.deco svg{height:120px;width:auto;margin:0 -6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+@media (max-width:640px){.deco svg{height:56px}}
+nav.chips a.exam{scroll-margin-top:70px}
+h2{scroll-margin-top:70px}
+code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:var(--code);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:8px}
+.gradeband{margin:34px 0 0}
+.gradeband h2{margin:2px 0 4px;font-size:26px;line-height:1.3}
+.gradeband .badge{margin:0}
+.gradeband p{color:var(--ink)}
+.gradeband .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chapter p.points{padding:0}
+.chapter .lower footer .btn:only-child{grid-column:1/-1}
+.btn.soon{background:var(--code);color:var(--muted);font-weight:500}
+.btn.soon:hover{filter:none}
+.error{background:var(--card);border:2px solid #d9534f;border-radius:14px;padding:16px 20px;margin-top:28px}
+.more{color:var(--brand);font-weight:700;text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="deco" aria-hidden="true"><i>{</i>
+    <svg viewBox="0 0 180 120"><rect x="4" y="4" width="172" height="112" rx="14" fill="#fff"/><rect x="18" y="16" width="144" height="62" rx="8" fill="#5b4bdb"/><rect x="18" y="16" width="144" height="14" rx="7" fill="#f59e0b"/><rect x="46" y="40" width="88" height="28" rx="14" fill="#1b1f3b"/><circle cx="62" cy="54" r="9" fill="#fff"/><circle cx="118" cy="54" r="9" fill="#fff"/><circle cx="62" cy="54" r="3.5" fill="#1b1f3b"/><circle cx="118" cy="54" r="3.5" fill="#1b1f3b"/><path d="M50 116 60 90h60l10 26z" fill="#14b8a6"/></svg>
+  <i>}</i></div>
+  <small>הכנה לפרויקט הגמר · כיתה י"א</small>
+  <h1>הנדסת תוכנה<br>פרויקט אישי ב-<bdi dir="ltr">Blazor</bdi></h1>
+  <p>בונים אתר עם מסד נתונים שלב אחר שלב, לפי פרויקט הדוגמה <bdi>MixTape</bdi>: אתר לניהול שירים ופלייליסטים.</p>
+  <div class="cta"><a href="#current">לשיעור הנוכחי</a><a class="o" href="#units">ליחידות</a><a class="o" href="https://github.com/ciznerguy/SoftwareEngineering11">המאגר ב-GitHub</a></div>
+</div></header>
+
+<div class="wrap"><section class="stats" id="stats" aria-label="מה יש באתר"></section></div>
+
+<nav class="chips" aria-label="ניווט בדף"><div class="wrap"><span>קפיצה ליחידה:</span><span id="chips" style="display:contents"></span><a class="exam" href="#lessons">שיעורים</a><a class="exam" href="#layers">השכבות</a><a class="exam" href="#appendices">נספחים</a></div></nav>
+
+<main class="wrap">
+  <div id="error" class="error" hidden><b>התוכן לא נטען.</b> כנראה יש טעות הקלדה בקובץ <code>content.js</code>: פסיק חסר, או גרשיים בתוך טקסט.</div>
+
+  <section class="gradeband" id="current" style="scroll-margin-top:70px"></section>
+
+  <h2 id="units">היחידות</h2>
+  <p class="sub">כל יחידה מוסיפה חלק אחד לפרויקט. קודם רואים אותו בפרויקט הדוגמה, ואז בונים אותו בפרויקט האישי.</p>
+  <section class="grid" id="units-list"></section>
+
+  <h2 id="lessons">כל השיעורים</h2>
+  <p class="sub">השיעור האחרון מופיע ראשון.</p>
+  <section class="grid" id="lessons-list"></section>
+
+  <h2 id="layers">השכבות בפרויקט</h2>
+  <p class="sub">אותן שכבות של פרויקט הגמר בכיתה י"ב, אבל כאן כולן בפרויקט <bdi>Blazor</bdi> אחד, ולכל שכבה יש תיקייה.</p>
+  <ol class="steps">
+    <li><b><bdi>View</bdi></b> · תיקיית <code>Components</code><br>הדפים שהמשתמש רואה. פונים רק ל-API.</li>
+    <li><b><bdi>API</bdi></b> · תיקיית <code>Controllers</code><br>מקבל בקשות מהדפים ומחזיר נתונים.</li>
+    <li><b><bdi>DAL</bdi></b> · תיקיית <code>Data</code><br>השכבה היחידה שמדברת עם בסיס הנתונים.</li>
+    <li><b><bdi>MySQL</bdi></b> · מחוץ לפרויקט<br>שומר את הנתונים בטבלאות.</li>
+  </ol>
+  <div class="note"><b>ושכבה משותפת אחת:</b> <bdi>Model</bdi>, בתיקיית <code>Models</code>. בה נמצאות המחלקות, למשל <code>Song</code>, שכל השכבות משתמשות בהן. <a class="more" href="https://github.com/ciznerguy/SoftwareEngineering11/blob/main/docs/project-description.md">לתיאור המלא של פרויקט הדוגמה</a></div>
+
+  <h2 id="appendices">נספחים</h2>
+  <p class="sub">הסברים מורחבים על נושאים שפוגשים בדרך.</p>
+  <section class="grid" id="appendices-list"></section>
+</main>
+
+<footer class="site"><div class="wrap">הנדסת תוכנה, כיתה י"א · <a href="https://github.com/ciznerguy/SoftwareEngineering11">קוד המקור ב-GitHub</a></div></footer>
+
+<script src="content.js"></script>
+<script>
+  const KINDS = {
+    book: { icon: "📖", css: "" },
+    code: { icon: "💻", css: "ghost" },
+    task: { icon: "📝", css: "task" },
+    quiz: { icon: "🧠", css: "quiz" },
+  };
+
+  // מנקה תווים מיוחדים, והופך מילה בין ` ` לקוד
+  function format(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
+  function buttonsHtml(item) {
+    let html = "";
+    for (const b of item.buttons || []) {
+      const kind = KINDS[b.kind] || KINDS.book;
+      if (b.link) {
+        html += `<a class="btn ${kind.css}" href="${format(b.link)}" aria-label="${format(b.text)}: ${format(item.title).replace(/<\/?code>/g, "")}">${kind.icon} ${format(b.text)}</a>`;
+      } else {
+        html += `<span class="btn soon">${format(b.text)} בקרוב</span>`;
+      }
+    }
+    return html;
+  }
+
+  function cardHtml(item, label, id) {
+    let badge = "";
+    if (item.badge) {
+      badge = `<span class="badge${item.hot ? " hot" : ""}">${format(item.badge)}</span>`;
+    }
+    let points = "";
+    if (item.points) {
+      points = `<ul class="points">${item.points.map(p => `<li>${format(p)}</li>`).join("")}</ul>`;
+    } else {
+      points = `<p class="points">${format(item.text)}</p>`;
+    }
+    return `<article class="chapter"${id ? ` id="${id}"` : ""}><header><span class="num" aria-hidden="true">${label}</span><div><h3>${format(item.title)}</h3>${badge}</div></header>${points}<div class="lower"><footer>${buttonsHtml(item)}</footer></div></article>`;
+  }
+
+  if (typeof SITE === "undefined") {
+    document.getElementById("error").hidden = false;
+    document.getElementById("current").hidden = true;
+  } else {
+    const c = SITE.current;
+    let homework = "";
+    if (c.homework) {
+      homework = `<p><b>לשיעור הבא:</b> ${format(c.homework)}</p>`;
+    }
+    document.getElementById("current").innerHTML =
+      `<span class="badge hot">השיעור הנוכחי · ${format(c.date)}</span><h2>${format(c.title)}</h2><p>${format(c.text)}</p>${homework}<div class="go">${buttonsHtml(c)}</div>`;
+
+    const counts = [[SITE.units.length, "יחידות לימוד"], [SITE.lessons.length, "שיעורים באתר"], [SITE.appendices.length, "נספחים"], [1, "פרויקט אישי לכל אחד"]];
+    document.getElementById("stats").innerHTML = counts.map(x => `<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+    document.getElementById("chips").innerHTML = SITE.units.map((u, i) => `<a href="#unit${i + 1}" aria-label="יחידה ${i + 1}">${i + 1}</a>`).join("");
+    document.getElementById("units-list").innerHTML = SITE.units.map((u, i) => cardHtml(u, i + 1, "unit" + (i + 1))).join("");
+    document.getElementById("lessons-list").innerHTML = SITE.lessons.map((l, i) => cardHtml(l, SITE.lessons.length - i)).join("");
+    document.getElementById("appendices-list").innerHTML = SITE.appendices.map(a => cardHtml(a, "📎")).join("");
+  }
+</script>
+</body>
+</html>

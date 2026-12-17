@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נספח: Bootstrap</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+<style>
+  :root { --ink:#1d1d1f; --muted:#5b5b66; --line:#d9d9e0; --accent:#1f5fa8; --soft:#f4f6f9; --warn:#a8461f; --ok:#1a7f37; }
+  body { font-family: Arial, "Segoe UI", sans-serif; color:var(--ink); background:#fff; max-width:860px; margin:0 auto; padding:32px 20px 60px; line-height:1.7; font-size:16px; }
+  h1 { font-size:30px; margin:0 0 6px; font-weight:bold; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:22px; margin:36px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); color:var(--accent); font-weight:bold; }
+  h3 { font-size:18px; margin:24px 0 8px; font-weight:bold; }
+  table.doc { border-collapse:collapse; width:100%; margin:10px 0 18px; }
+  table.doc th, table.doc td { border:1px solid var(--line); padding:8px 10px; text-align:right; vertical-align:top; }
+  table.doc th { background:var(--soft); }
+  code { font-family: Consolas, "Courier New", monospace; background:var(--soft); color:var(--ink); padding:1px 5px; border-radius:4px; direction:ltr; unicode-bidi:embed; font-size:90%; }
+  pre { direction:ltr; text-align:left; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:14px; font-family: Consolas, "Courier New", monospace; font-size:14px; line-height:1.5; white-space:pre-wrap; }
+  .demo { border:1px dashed #9aa4b2; border-radius:6px; padding:14px; margin:8px 0 6px; }
+  .demo-label { font-size:13px; color:var(--muted); margin-top:10px; }
+  .note { border-right:4px solid var(--warn); background:#fbf3ef; padding:10px 14px; margin:14px 0; }
+  .key { border:2px solid var(--accent); background:#eef3fa; border-radius:8px; padding:12px 16px; margin:16px 0; }
+  a { color:var(--accent); }
+  @media print { pre, table, .note, .key, .demo { break-inside:avoid; } }
+</style>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<p class="back"><a href="../index.html">→ חזרה לאתר הקורס</a></p>
+
+<h1>נספח: Bootstrap</h1>
+<p class="sub">הנדסת תוכנה כיתה יא · פגשנו ביחידה 1</p>
+
+<h2>מה זה Bootstrap</h2>
+<p>Bootstrap היא ספרייה חינמית של עיצוב מוכן לאתרים. במקום לכתוב CSS בעצמנו, מוסיפים לתגיות HTML שמות של מחלקות (<code>class</code>) שהספרייה כבר הגדירה, והתגית מקבלת עיצוב.</p>
+<p>הספרייה כבר נמצאת בפרויקט Blazor שיצרנו, בתיקייה <code>wwwroot/lib/bootstrap</code>. היא נטענת בקובץ <code>App.razor</code>, ולכן כל דף באתר יכול להשתמש בה בלי שום הגדרה.</p>
+<pre>&lt;!-- בלי Bootstrap --&gt;
+&lt;button&gt;שמירה&lt;/button&gt;
+
+&lt;!-- עם Bootstrap --&gt;
+&lt;button class="btn btn-primary"&gt;שמירה&lt;/button&gt;</pre>
+<div class="demo">
+  <button>שמירה</button>
+  &nbsp;&nbsp;
+  <button class="btn btn-primary">שמירה</button>
+</div>
+<p class="demo-label">התוצאה: מימין כפתור רגיל, משמאל כפתור עם Bootstrap.</p>
+
+<h2>מה אפשר לעשות עם Bootstrap</h2>
+
+<h3>כפתורים</h3>
+<pre>&lt;button class="btn btn-primary"&gt;שמירה&lt;/button&gt;
+&lt;button class="btn btn-success"&gt;הוספה&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;מחיקה&lt;/button&gt;
+&lt;button class="btn btn-outline-secondary"&gt;ביטול&lt;/button&gt;</pre>
+<div class="demo">
+  <button class="btn btn-primary">שמירה</button>
+  <button class="btn btn-success">הוספה</button>
+  <button class="btn btn-danger">מחיקה</button>
+  <button class="btn btn-outline-secondary">ביטול</button>
+</div>
+
+<h3>טפסים</h3>
+<pre>&lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;שם השיר&lt;/label&gt;
+    &lt;input class="form-control" /&gt;
+&lt;/div&gt;
+&lt;div class="mb-3"&gt;
+    &lt;label class="form-label"&gt;ז'אנר&lt;/label&gt;
+    &lt;select class="form-select"&gt;
+        &lt;option&gt;פופ&lt;/option&gt;
+        &lt;option&gt;רוק&lt;/option&gt;
+    &lt;/select&gt;
+&lt;/div&gt;</pre>
+<div class="demo">
+  <div class="mb-3"><label class="form-label">שם השיר</label><input class="form-control" /></div>
+  <div class="mb-0"><label class="form-label">ז'אנר</label><select class="form-select"><option>פופ</option><option>רוק</option></select></div>
+</div>
+
+<h3>כרטיסים</h3>
+<p>מסגרת מעוצבת להצגת פריט אחד, למשל שיר או פלייליסט.</p>
+<pre>&lt;div class="card" style="width: 18rem;"&gt;
+    &lt;div class="card-body"&gt;
+        &lt;h5 class="card-title"&gt;Shape of You&lt;/h5&gt;
+        &lt;p class="card-text"&gt;Ed Sheeran, פופ, 233 שניות&lt;/p&gt;
+        &lt;button class="btn btn-sm btn-primary"&gt;הוספה לפלייליסט&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre>
+<div class="demo">
+  <div class="card" style="width: 18rem;"><div class="card-body">
+    <h5 class="card-title">Shape of You</h5>
+    <p class="card-text">Ed Sheeran, פופ, 233 שניות</p>
+    <button class="btn btn-sm btn-primary">הוספה לפלייליסט</button>
+  </div></div>
+</div>
+
+<h3>טבלאות</h3>
+<pre>&lt;table class="table table-striped table-hover"&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;שם השיר&lt;/th&gt;&lt;th&gt;אמן&lt;/th&gt;&lt;th&gt;ז'אנר&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Shape of You&lt;/td&gt;&lt;td&gt;Ed Sheeran&lt;/td&gt;&lt;td&gt;פופ&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Bohemian Rhapsody&lt;/td&gt;&lt;td&gt;Queen&lt;/td&gt;&lt;td&gt;רוק&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+<div class="demo">
+  <table class="table table-striped table-hover mb-0">
+    <thead><tr><th>שם השיר</th><th>אמן</th><th>ז'אנר</th></tr></thead>
+    <tbody>
+      <tr><td>Shape of You</td><td>Ed Sheeran</td><td>פופ</td></tr>
+      <tr><td>Bohemian Rhapsody</td><td>Queen</td><td>רוק</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>הודעות למשתמש</h3>
+<pre>&lt;div class="alert alert-success"&gt;השיר נוסף בהצלחה&lt;/div&gt;
+&lt;div class="alert alert-danger"&gt;יש למלא שם שיר&lt;/div&gt;</pre>
+<div class="demo">
+  <div class="alert alert-success">השיר נוסף בהצלחה</div>
+  <div class="alert alert-danger mb-0">יש למלא שם שיר</div>
+</div>
+<p>בשילוב עם Blazor אפשר להציג הודעה רק כשצריך:</p>
+<pre>@if (message != "")
+{
+    &lt;div class="alert alert-success"&gt;@message&lt;/div&gt;
+}</pre>
+
+<h3>פריסה ברשת (Grid)</h3>
+<p>Bootstrap מחלק כל שורה ל-12 עמודות. <code>col-md-4</code> פירושו: במסך בינוני ומעלה, האלמנט תופס 4 מתוך 12, כלומר שליש. במסך של טלפון העמודות נערמות אחת מתחת לשנייה לבד.</p>
+<pre>&lt;div class="row"&gt;
+    &lt;div class="col-md-4"&gt;שיר 1&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;שיר 2&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;שיר 3&lt;/div&gt;
+&lt;/div&gt;</pre>
+<div class="demo">
+  <div class="row g-2 text-center">
+    <div class="col-md-4"><div class="p-2 bg-primary-subtle rounded">שיר 1</div></div>
+    <div class="col-md-4"><div class="p-2 bg-primary-subtle rounded">שיר 2</div></div>
+    <div class="col-md-4"><div class="p-2 bg-primary-subtle rounded">שיר 3</div></div>
+  </div>
+</div>
+
+<h3>מחלקות עזר קטנות</h3>
+<table class="doc">
+  <tr><th>מחלקה</th><th>מה היא עושה</th></tr>
+  <tr><td><code>mt-3</code>, <code>mb-3</code>, <code>p-2</code></td><td>רווח: m הוא רווח חיצוני, p רווח פנימי. t למעלה, b למטה. המספר מ-0 עד 5</td></tr>
+  <tr><td><code>text-center</code></td><td>יישור טקסט למרכז</td></tr>
+  <tr><td><code>fw-bold</code></td><td>טקסט מודגש</td></tr>
+  <tr><td><code>text-muted</code></td><td>טקסט אפור ומשני</td></tr>
+  <tr><td><code>bg-light</code>, <code>bg-primary</code></td><td>צבע רקע</td></tr>
+  <tr><td><code>rounded</code>, <code>shadow-sm</code></td><td>פינות מעוגלות וצל עדין</td></tr>
+  <tr><td><code>badge bg-secondary</code></td><td>תגית קטנה, למשל לז'אנר: <span class="badge bg-secondary">פופ</span></td></tr>
+</table>
+
+<h2>אתר בעברית: Bootstrap מימין לשמאל</h2>
+<p>ל-Bootstrap יש גרסה מיוחדת לאתרים מימין לשמאל, שהופכת את הכיוון של רווחים, תפריטים ויישורים. כדי להשתמש בה:</p>
+<ol>
+  <li>בקובץ <code>App.razor</code>, בתגית הראשונה, משנים ל-<code>&lt;html lang="he" dir="rtl"&gt;</code>.</li>
+  <li>באותו קובץ מחליפים את השורה שטוענת את <code>bootstrap.min.css</code> בשורה שטוענת את גרסת ה-RTL:</li>
+</ol>
+<pre>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" /&gt;</pre>
+
+<div class="note"><b>שימו לב:</b> הקובץ <code>app.css</code> של הפרויקט נטען אחרי Bootstrap. עיצוב שתכתבו שם גובר על העיצוב של Bootstrap, וכך אפשר לשנות צבעים וגדלים בלי לגעת בספרייה עצמה.</div>
+
+<h2>איפה לומדים עוד</h2>
+<p>האתר הרשמי <a href="https://getbootstrap.com/docs/5.3/">getbootstrap.com</a> מציג כל רכיב עם דוגמת קוד שאפשר להעתיק. כדאי להתחיל מהקטגוריות Components ו-Forms.</p>
+
+<div class="key"><b>לסיכום:</b> Bootstrap חוסך לכתוב CSS. מוסיפים לתגית את שם המחלקה המתאימה, ומקבלים כפתורים, טפסים, כרטיסים וטבלאות מעוצבים, וגם אתר שמתאים את עצמו למסך של טלפון.</div>
+
+</body>
+</html>
