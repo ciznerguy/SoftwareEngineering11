@@ -120,7 +120,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offse
   <small>הכנה לפרויקט הגמר · כיתה י"א</small>
   <h1>הנדסת תוכנה<br>פרויקט אישי ב-<bdi dir="ltr">Blazor</bdi></h1>
   <p>בונים אתר עם מסד נתונים שלב אחר שלב, לפי פרויקט הדוגמה <bdi>MixTape</bdi>: אתר לניהול שירים ופלייליסטים.</p>
-  <div class="cta"><a href="#current">לשיעור הנוכחי</a><a class="o" href="#units">ליחידות</a><a class="o" href="https://github.com/ciznerguy/SoftwareEngineering11">המאגר ב-GitHub</a></div>
+  <div class="cta"><a href="#units">ליחידות</a><a class="o" href="https://github.com/ciznerguy/SoftwareEngineering11">המאגר ב-GitHub</a></div>
 </div></header>
 
 <div class="wrap"><section class="stats" id="stats" aria-label="מה יש באתר"></section></div>
@@ -129,8 +129,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offse
 
 <main class="wrap">
   <div id="error" class="error" hidden><b>התוכן לא נטען.</b> כנראה יש טעות הקלדה בקובץ <code>content.js</code>: פסיק חסר, או גרשיים בתוך טקסט.</div>
-
-  <section class="gradeband" id="current" style="scroll-margin-top:70px"></section>
 
   <h2 id="units">היחידות</h2>
   <p class="sub">כל יחידה מוסיפה חלק אחד לפרויקט. קודם רואים אותו בפרויקט הדוגמה, ואז בונים אותו בפרויקט האישי.</p>
@@ -203,16 +201,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offse
 
   if (typeof SITE === "undefined") {
     document.getElementById("error").hidden = false;
-    document.getElementById("current").hidden = true;
   } else {
-    const c = SITE.current;
-    let homework = "";
-    if (c.homework) {
-      homework = `<p><b>לשיעור הבא:</b> ${format(c.homework)}</p>`;
-    }
-    document.getElementById("current").innerHTML =
-      `<span class="badge hot">השיעור הנוכחי · ${format(c.date)}</span><h2>${format(c.title)}</h2><p>${format(c.text)}</p>${homework}<div class="go">${buttonsHtml(c)}</div>`;
-
     const counts = [[SITE.units.length, "יחידות לימוד"], [SITE.lessons.length, "שיעורים באתר"], [SITE.appendices.length, "נספחים"], [1, "פרויקט אישי לכל אחד"]];
     document.getElementById("stats").innerHTML = counts.map(x => `<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
     document.getElementById("chips").innerHTML = SITE.units.map((u, i) => `<a href="#unit${i + 1}" aria-label="יחידה ${i + 1}">${i + 1}</a>`).join("");

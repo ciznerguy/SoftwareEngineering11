@@ -15,18 +15,6 @@
 
 const SITE = {
 
-  // ---------- השיעור שמופיע בראש האתר ----------
-  current: {
-    date: "17/12/2026",
-    title: "טבלה ראשונה ב-MySQL",
-    text: "בונים מסד נתונים וטבלה, מוסיפים שורות ושולפים אותן עם `SELECT`.",
-    homework: "לסיים את הטבלה המרכזית של הפרויקט האישי, עם 5 שורות ו-3 שאילתות.",
-    buttons: [
-      { text: "לדף השיעור", link: "Lessons/Lesson_SQL_1.html", kind: "book" },
-      { text: "מצגת", link: "Slides/DB_Concepts.html", kind: "slides" },
-    ],
-  },
-
   // ---------- יחידות הלימוד ----------
   units: [
     {
