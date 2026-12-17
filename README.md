@@ -2,6 +2,8 @@
 
 # הנדסת תוכנה כיתה יא: פרויקט מלווה MixTape
 
+**🌐 לאתר הקורס: [ciznerguy.github.io/SoftwareEngineering11](https://ciznerguy.github.io/SoftwareEngineering11/)**
+
 כאן מנוהלים כל התכנים של שיעורי ההכנה בכיתה יא לקראת פרויקט הגמר של כיתה יב. לאורך השנה נבנה יחד פרויקט דוגמה אחד, **MixTape**, אתר לניהול שירים ופלייליסטים. כל יחידת לימוד מוסיפה לו שלב.
 
 הפרויקט בנוי כפרויקט Blazor אחד. השכבות מופרדות לתיקיות בתוך אותו פרויקט: Models, Data, Controllers ו-Components.
