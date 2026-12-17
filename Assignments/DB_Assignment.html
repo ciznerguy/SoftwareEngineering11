@@ -34,7 +34,7 @@
 <p class="back"><a href="../index.html">→ חזרה לאתר הקורס</a></p>
 
 <h1>מטלה: בסיס הנתונים של הפרויקט</h1>
-<p class="sub">הנדסת תוכנה כיתה יא · יחידה 2</p>
+<p class="sub">הנדסת תוכנה כיתה יא · יחידה 2 · <b>להגשה עד 24/12/2026</b></p>
 
 <div class="key"><b>מטרת המטלה:</b> לתכנן ולבנות את בסיס הנתונים של פרויקט המחצית. בסוף המטלה יהיה לפרויקט בסיס נתונים אמיתי ב-MySQL, עם נתונים ושאילתות שעובדות, ובהמשך האתר יתחבר אליו.</div>
 
@@ -46,7 +46,7 @@
   <tr><td>4</td><td>שאילתות</td><td>קובץ <code>queries.sql</code></td></tr>
 </table></div>
 
-<div class="task"><b>איך מגישים:</b> ב-Google Classroom, במטלה אחת, מצרפים שלושה קבצים:
+<div class="task"><b>איך מגישים:</b> ב-Google Classroom, עד יום חמישי, 24/12/2026. במטלה אחת מצרפים שלושה קבצים:
 <ol>
   <li>מסמך Google Docs עם התכנון המילולי ותמונת השרטוט (חלקים 1 ו-2)</li>
   <li>הקובץ <code>database.sql</code> (חלק 3)</li>
@@ -130,22 +130,15 @@
 
 <h2>חלק 4: שאילתות</h2>
 <p class="review">לחזרה: <a href="../Slides/DB_Concepts.html#29">שקפים 29 עד 34</a>.</p>
-<p>כתבו בקובץ <code>queries.sql</code> את 13 השאילתות האלה, על הטבלאות של הפרויקט:</p>
+<p>המציאו <b>10 שאילתות שונות</b> על בסיס הנתונים של הפרויקט, וכתבו אותן בקובץ <code>queries.sql</code>. אתם מחליטים מה כל שאילתה עושה, אבל צריכים להופיע כל הסוגים:</p>
 <div class="scroll"><table>
-  <tr><th>סוג</th><th>מס'</th><th>מה השאילתה עושה</th></tr>
-  <tr><td rowspan="2"><b>הוספה</b><br><code>INSERT</code></td><td>1</td><td>מוסיפה שורה לאחת הטבלאות הראשיות</td></tr>
-  <tr><td>2</td><td>מוסיפה שורה לטבלה המקשרת</td></tr>
-  <tr><td rowspan="4"><b>שליפה</b><br><code>SELECT</code></td><td>3</td><td>מציגה את כל השורות של טבלה אחת</td></tr>
-  <tr><td>4</td><td>מציגה רק חלק מהעמודות, עם תנאי אחד ב-<code>WHERE</code></td></tr>
-  <tr><td>5</td><td>מסננת לפי שני תנאים, עם <code>AND</code> או <code>OR</code></td></tr>
-  <tr><td>6</td><td>ממיינת עם <code>ORDER BY</code></td></tr>
-  <tr><td rowspan="2"><b>עדכון</b><br><code>UPDATE</code></td><td>7</td><td>מעדכנת עמודה אחת בשורה אחת, לפי המפתח הראשי</td></tr>
-  <tr><td>8</td><td>מעדכנת שורה בטבלה אחרת, לפי המפתח הראשי</td></tr>
-  <tr><td rowspan="2"><b>מחיקה</b><br><code>DELETE</code></td><td>9</td><td>מוחקת שורה אחת מהטבלה המקשרת, לפי שני המפתחות</td></tr>
-  <tr><td>10</td><td>מוחקת שורה מטבלה אחרת, כזאת ששום שורה לא מצביעה עליה</td></tr>
-  <tr><td rowspan="3"><b>מיזוג</b><br><code>JOIN</code></td><td>11</td><td>ממזגת שתי טבלאות</td></tr>
-  <tr><td>12</td><td>ממזגת שלוש טבלאות, דרך הטבלה המקשרת</td></tr>
-  <tr><td>13</td><td>ממזגת טבלאות, וגם מסננת עם <code>WHERE</code> וממיינת עם <code>ORDER BY</code></td></tr>
+  <tr><th>סוג</th><th>כמה לפחות</th><th>מה צריך להיות</th></tr>
+  <tr><td><b>הוספה</b> <code>INSERT</code></td><td>1</td><td>הוספת שורה חדשה לאחת הטבלאות</td></tr>
+  <tr><td><b>שליפה</b> <code>SELECT</code></td><td>3</td><td>באחת יש סינון עם <code>WHERE</code>, באחת יש שני תנאים עם <code>AND</code> או <code>OR</code>, ובאחת יש מיון עם <code>ORDER BY</code></td></tr>
+  <tr><td><b>עדכון</b> <code>UPDATE</code></td><td>1</td><td>עדכון שורה אחת, לפי המפתח הראשי</td></tr>
+  <tr><td><b>מחיקה</b> <code>DELETE</code></td><td>1</td><td>מחיקת שורה אחת, לפי המפתח הראשי</td></tr>
+  <tr><td><b>מיזוג</b> <code>JOIN</code></td><td>2</td><td>אחת ממזגת שתי טבלאות, ואחת ממזגת שלוש טבלאות דרך הטבלה המקשרת</td></tr>
+  <tr><td><b>בחירה שלכם</b></td><td>2</td><td>מכל סוג שתרצו</td></tr>
 </table></div>
 <p>מעל כל שאילתה כתבו הערה עם המספר שלה, ומשפט אחד שמסביר על איזו שאלה היא עונה או מה היא משנה. כך זה נראה:</p>
 <pre>-- 4
@@ -159,7 +152,7 @@ SELECT Name, Price FROM Products WHERE Price &lt; 50;</pre>
   <li>יש טבלה מקשרת, והיא מופיעה בתכנון, בשרטוט ובקוד</li>
   <li>שמות הטבלאות והעמודות זהים בתכנון, בשרטוט ובקוד</li>
   <li>הקובץ <code>database.sql</code> רץ בלי שגיאות</li>
-  <li>בקובץ <code>queries.sql</code> יש 13 שאילתות, עם הערה מעל כל אחת</li>
+  <li>בקובץ <code>queries.sql</code> יש 10 שאילתות שונות מכל הסוגים, עם הערה מעל כל אחת</li>
   <li>לכל <code>UPDATE</code> ו-<code>DELETE</code> יש <code>WHERE</code></li>
   <li>המסמך ושני קובצי ה-SQL מצורפים למטלה ב-Classroom</li>
   <li>אפשר להסביר בעל פה כל טבלה וכל שאילתה</li>
