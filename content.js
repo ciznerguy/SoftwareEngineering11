@@ -10,7 +10,7 @@
   6. כפתור שהקישור שלו ריק (link: "") מוצג באתר כ"בקרוב".
 
   סוגי כפתורים (kind):
-  book = מדריך או דף הסבר,  code = קוד,  task = מטלה,  quiz = מבדק
+  book = מדריך או דף הסבר,  code = קוד,  task = מטלה,  quiz = מבדק,  slides = מצגת
 */
 
 const SITE = {
@@ -23,6 +23,7 @@ const SITE = {
     homework: "לסיים את הטבלה המרכזית של הפרויקט האישי, עם 5 שורות ו-3 שאילתות.",
     buttons: [
       { text: "לדף השיעור", link: "Lessons/Lesson_SQL_1.html", kind: "book" },
+      { text: "מצגת", link: "Slides/DB_Concepts.html", kind: "slides" },
     ],
   },
 
@@ -51,6 +52,7 @@ const SITE = {
       ],
       buttons: [
         { text: "שיעור 1", link: "Lessons/Lesson_SQL_1.html", kind: "book" },
+        { text: "מצגת", link: "Slides/DB_Concepts.html", kind: "slides" },
       ],
     },
     {
@@ -107,6 +109,7 @@ const SITE = {
       text: "`CREATE TABLE`, `INSERT` ו-`SELECT` עם סינון ומיון",
       buttons: [
         { text: "לדף השיעור", link: "Lessons/Lesson_SQL_1.html", kind: "book" },
+        { text: "מצגת", link: "Slides/DB_Concepts.html", kind: "slides" },
       ],
     },
   ],

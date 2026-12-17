@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצגת: בסיסי נתונים, מושגים ונרמול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f3b;--muted:#5d647f;--line:#dfe3ef;--brand:#5b4bdb;--brand2:#14b8a6;--hot:#f59e0b;--soft:#eef0fa;--dark:#10132b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0d1c;overflow:hidden;font-family:Heebo,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:#fff;padding:52px 72px 60px;display:none;flex-direction:column;font-size:28px;line-height:1.5}
+.slide.on{display:flex}
+.slide::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:linear-gradient(270deg,#3b2fb5,#5b4bdb 45%,#14b8a6)}
+h1{font-size:76px;line-height:1.15;margin:0 0 18px;font-weight:800}
+h2{font-size:46px;line-height:1.2;margin:0 0 26px;font-weight:800}
+p{margin:0 0 18px}
+ul,ol{margin:0;padding-inline-start:34px}
+li{margin:0 0 14px}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace;font-variant-ligatures:none}
+code{background:var(--soft);border-radius:8px;padding:2px 10px;font-size:.86em;direction:ltr;unicode-bidi:isolate}
+pre{direction:ltr;text-align:left;background:var(--dark);color:#d7dcff;border-radius:16px;padding:24px 28px;margin:0;font-size:25px;line-height:1.6;white-space:pre-wrap}
+pre b{color:#5eead4;font-weight:700}
+pre i{color:#fcd34d;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:25px}
+th,td{border:2px solid var(--line);padding:9px 16px;text-align:right}
+th{background:var(--soft)}
+table.data{direction:ltr;font-family:"JetBrains Mono",Consolas,monospace;font-size:24px}
+table.data th,table.data td{text-align:left}
+table.data tr.off td{color:#b3b8cb;background:#fafbfe}
+table.data tr.hit td{background:#e3f8f4;font-weight:700}
+table.data .pk{background:#fff3da}
+table.data .col{background:#ece9fd}
+.card{border:2px solid var(--line);border-radius:18px;padding:24px 28px}
+.card h3{margin:0 0 8px;font-size:32px}
+.big{font-size:34px}
+.muted{color:var(--muted)}
+.tip{background:#fff6e3;border-inline-start:8px solid var(--hot);border-radius:12px;padding:16px 24px;margin-top:26px}
+.key{background:#ece9fd;border-inline-start:8px solid var(--brand);border-radius:12px;padding:16px 24px;margin-top:26px}
+.flow{display:flex;align-items:center;justify-content:center;gap:16px}
+.flow .card{flex:1;text-align:center;padding:30px 12px}
+.flow .arr{font-size:44px;color:var(--brand);font-weight:800}
+.flow .last{background:#e3f8f4;border-color:var(--brand2)}
+.title{background:linear-gradient(135deg,#14b8a6,#5b4bdb 55%,#3b2fb5);color:#fff;justify-content:center}
+.title::before{display:none}
+.title p{font-size:34px;opacity:.95}
+.frag{visibility:hidden}
+.frag.show{visibility:visible}
+#bar{position:fixed;bottom:12px;left:16px;display:flex;gap:8px;align-items:center;direction:ltr;z-index:5;font-size:16px;color:#fff;background:rgba(16,19,43,.72);border-radius:12px;padding:5px 8px;opacity:.35;transition:opacity .2s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{font:inherit;background:none;border:0;color:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-size:18px}
+#bar button:hover{background:#ffffff2e}
+#bar button:focus-visible{outline:3px solid var(--hot)}
+table.data td.both{background:linear-gradient(135deg,#e3f8f4 50%,#ece9fd 50%)}
+table.data td.bad{background:#fde7e4}
+.cap{direction:ltr;text-align:left;font:700 22px "JetBrains Mono",Consolas,monospace;color:var(--brand);margin-bottom:6px}
+.part{font-size:30px!important;margin:0 0 6px}
+.three{display:grid;direction:ltr;grid-template-columns:1fr 1.25fr 1fr;gap:26px;align-items:start}
+.three.wide{grid-template-columns:auto auto auto;gap:18px}
+.three.wide table.data th,.three.wide table.data td{padding:8px 9px;white-space:nowrap}
+.three table.data th,.three table.data td{padding:8px 10px}
+.four{display:grid;direction:ltr;grid-template-columns:repeat(4,1fr);gap:20px}
+.four .card{padding:20px}
+.four h3{font-size:27px;color:var(--brand)}
+.f{display:block;direction:ltr;text-align:left;font:500 22px "JetBrains Mono",Consolas,monospace;border:2px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:10px}
+.f.in{display:inline-block;font-family:inherit;margin:0;padding:2px 14px}
+.f.pk{background:#fff3da}.f.col{background:#ece9fd}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #stage{position:static;transform:none!important;height:auto}
+  .slide{position:relative;display:flex;height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .frag{visibility:visible}
+  #bar{display:none}
+}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="slide title"><h1>בסיסי נתונים</h1><p>מושגי יסוד ונרמול</p></section>
+
+<section class="slide">
+  <h2>מה קורה למידע כשהתוכנית נסגרת?</h2>
+  <div class="body"><div class="cols"><div class="card"><h3>משתנה בתוכנית</h3><p>נשמר בזיכרון של המחשב.</p><p class="frag"><b>התוכנית נסגרה? המידע נמחק.</b></p></div><div class="card" style="border-color:var(--brand2)"><h3>בסיס נתונים</h3><p>נשמר בדיסק, מחוץ לתוכנית.</p><p class="frag"><b>המידע נשאר, וגם משתמשים אחרים רואים אותו.</b></p></div></div></div>
+</section>
+
+<section class="slide">
+  <h2>איפה פוגשים בסיסי נתונים ביום יום?</h2>
+  <div class="body"><table><tr><th>אתר או אפליקציה</th><th>מה נשמר בבסיס הנתונים</th></tr><tr><td>חנות באינטרנט</td><td>מוצרים, לקוחות, הזמנות</td></tr><tr><td>אפליקציית הודעות</td><td>משתמשים, קבוצות, הודעות</td></tr><tr><td>מערכת של בית ספר</td><td>תלמידים, כיתות, ציונים</td></tr><tr><td>משחק ברשת</td><td>שחקנים, תוצאות, פרסים</td></tr></table><p class="key"><b>שאלה לכיתה:</b> איזה מידע צריך לשמור האתר שלכם?</p></div>
+</section>
+
+<section class="slide title"><p class="part">חלק 1</p><h1>מושגי יסוד</h1><p>טבלה, שורה, עמודה, מפתחות וקשרים</p></section>
+
+<section class="slide">
+  <h2>שלושה מושגים שקל לבלבל ביניהם</h2>
+  <div class="body"><table><tr><th>מושג</th><th>מה זה</th><th>דוגמה</th></tr><tr><td><b>בסיס נתונים</b></td><td>אוסף מסודר של מידע, מחולק לטבלאות</td><td>הנתונים של החנות</td></tr><tr><td><b>מערכת לניהול בסיס נתונים</b><br><code>DBMS</code></td><td>התוכנה ששומרת את המידע, מוצאת אותו ומגינה עליו</td><td><bdi>MySQL</bdi></td></tr><tr><td><b>שפת שאילתות</b><br><code>SQL</code></td><td>השפה שבה מבקשים מהתוכנה להוסיף, לשנות או לשלוף מידע</td><td><code>SELECT</code></td></tr></table></div>
+</section>
+
+<section class="slide">
+  <h2>טבלה: שורות ועמודות</h2>
+  <div class="body"><div><table class="data" style="font-size:25px"><tr><th class="">Id</th><th class="">Name</th><th class="col">Category</th><th class="">Price</th><th class="">Stock</th></tr><tr class=""><td class="">1</td><td class="">Backpack</td><td class="col">Bags</td><td class="">120</td><td class="">8</td></tr><tr class="hit"><td class="">2</td><td class="">Notebook</td><td class="both">Paper</td><td class="">12</td><td class="">40</td></tr><tr class=""><td class="">3</td><td class="">Headphones</td><td class="col">Tech</td><td class="">150</td><td class="">5</td></tr></table></div><div class="cols" style="margin-top:30px;align-items:stretch"><div class="card" style="background:#e3f8f4"><b>שורה (רשומה)</b> היא פריט אחד. כאן: מחברת אחת, עם כל הפרטים שלה.</div><div class="card" style="background:#ece9fd"><b>עמודה (שדה)</b> היא פרט שיש לכל הפריטים. כאן: הקטגוריה של כל מוצר.</div></div></div>
+</section>
+
+<section class="slide">
+  <h2>לכל עמודה יש טיפוס</h2>
+  <div class="body"><table><tr><th>טיפוס</th><th>מה שומרים בו</th><th>דוגמה</th></tr><tr><td><code>INT</code></td><td>מספר שלם</td><td>כמות במלאי</td></tr><tr><td><code>DECIMAL(8,2)</code></td><td>מספר עם נקודה עשרונית</td><td>מחיר</td></tr><tr><td><code>VARCHAR(100)</code></td><td>טקסט, עד 100 תווים</td><td>שם, כתובת מייל</td></tr><tr><td><code>DATE</code></td><td>תאריך</td><td>תאריך לידה</td></tr></table><p class="tip"><b>שאלה לכיתה:</b> באיזה טיפוס נשמור מספר טלפון, ולמה?<span class="frag"> טקסט. אחרת האפס שבהתחלה נעלם.</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>מפתח ראשי: איך מזהים שורה אחת בדיוק?</h2>
+  <div class="body"><div class="cols"><div><table class="data" style="font-size:28px"><tr><th class="pk">Id</th><th class="">Name</th><th class="">Price</th></tr><tr class=""><td class="pk">4</td><td class="">Pen</td><td class="">5</td></tr><tr class=""><td class="pk">9</td><td class="">Pen</td><td class="">5</td></tr></table></div><div><p>שני עטים עם אותו שם ואותו מחיר. איך מוחקים רק אחד מהם?</p><p class="frag">לפי ה-<code>Id</code>. זה <b>המפתח הראשי</b> <bdi>(Primary Key)</bdi>:</p><ul class="frag"><li>לכל שורה יש ערך משלה</li><li>הערך לא חוזר פעמיים</li><li>הוא אף פעם לא ריק</li></ul></div></div></div>
+</section>
+
+<section class="slide">
+  <h2>מפתח זר: קישור בין טבלאות</h2>
+  <div class="body"><div class="cols"><div><div class="cap"><bdi>Customers</bdi></div><table class="data" style="font-size:26px"><tr><th class="pk">CustomerId</th><th class="">Name</th></tr><tr class=""><td class="pk">1</td><td class="">Dana</td></tr><tr class=""><td class="pk">2</td><td class="">Yossi</td></tr></table></div><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:22px"><tr><th class="pk">OrderId</th><th class="col">CustomerId</th><th class="">Date</th></tr><tr class=""><td class="pk">10</td><td class="col">1</td><td class="">2026-12-01</td></tr><tr class=""><td class="pk">11</td><td class="col">2</td><td class="">2026-12-03</td></tr><tr class=""><td class="pk">12</td><td class="col">1</td><td class="">2026-12-08</td></tr></table></div></div><p class="key">ב-<code>Orders</code> לא כותבים את שם הלקוח, אלא רק את המספר שלו. העמודה <code>CustomerId</code> היא <b>מפתח זר</b> <bdi>(Foreign Key)</bdi>: היא מצביעה על המפתח הראשי של טבלה אחרת.</p><p class="tip" style="margin-top:14px">של מי הזמנה 12?<span class="frag"> של Dana, כי <code>CustomerId</code> שווה 1.</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>שלושה סוגי קשרים</h2>
+  <div class="body"><table><tr><th>קשר</th><th>מה זה אומר</th><th>דוגמה</th></tr><tr><td><b>אחד לאחד</b></td><td>לכל פריט מתאים פריט אחד בלבד</td><td>אזרח ותעודת זהות</td></tr><tr><td><b>אחד לרבים</b></td><td>לפריט אחד מתאימים הרבה פריטים</td><td>לקוח אחד, הרבה הזמנות</td></tr><tr><td><b>רבים לרבים</b></td><td>הרבה פריטים מכל צד</td><td>בהזמנה יש כמה מוצרים, וכל מוצר מופיע בכמה הזמנות</td></tr></table><p class="tip"><b>שאלה לכיתה:</b> איזה קשר יש בין תלמידים לחוגים?<span class="frag"> רבים לרבים.</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>רבים לרבים: צריך טבלה מקשרת</h2>
+  <div class="body"><div class="three"><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:20px"><tr><th class="pk">OrderId</th><th class="">Date</th></tr><tr class=""><td class="pk">10</td><td class="">2026-12-01</td></tr><tr class=""><td class="pk">11</td><td class="">2026-12-03</td></tr></table></div><div><div class="cap"><bdi>OrderItems</bdi></div><table class="data" style="font-size:20px"><tr><th class="col">OrderId</th><th class="col">ProductId</th><th class="">Quantity</th></tr><tr class=""><td class="col">10</td><td class="col">4</td><td class="">2</td></tr><tr class=""><td class="col">10</td><td class="col">2</td><td class="">1</td></tr><tr class=""><td class="col">11</td><td class="col">4</td><td class="">5</td></tr></table></div><div><div class="cap"><bdi>Products</bdi></div><table class="data" style="font-size:20px"><tr><th class="pk">ProductId</th><th class="">Name</th></tr><tr class=""><td class="pk">2</td><td class="">Notebook</td></tr><tr class=""><td class="pk">4</td><td class="">Pen</td></tr></table></div></div><p class="key">כל שורה בטבלה המקשרת אומרת: המוצר הזה נמצא בהזמנה הזאת. שני המפתחות הזרים יחד הם המפתח הראשי שלה. זה נקרא <b>מפתח מורכב</b>.</p></div>
+</section>
+
+<section class="slide title"><p class="part">חלק 2</p><h1>נרמול</h1><p>מסדרים את הטבלאות כך שכל פרט נשמר פעם אחת</p></section>
+
+<section class="slide">
+  <h2>מה הבעיה בטבלה הזאת?</h2>
+  <div class="body"><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:24px"><tr><th class="">OrderId</th><th class="">CustomerId</th><th class="">Customer</th><th class="">Phone</th><th class="">Products</th></tr><tr class=""><td class="">10</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td><td class="">Pen, Notebook</td></tr><tr class=""><td class="">11</td><td class="">2</td><td class="">Yossi</td><td class="">052-2222222</td><td class="">Pen</td></tr><tr class=""><td class="">12</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td><td class="">Mouse</td></tr></table></div><ul style="margin-top:30px"><li class="frag">השם והטלפון של Dana כתובים פעמיים</li><li class="frag">בתא אחד יש כמה מוצרים</li><li class="frag">פרטי הלקוחות, ההזמנות והמוצרים מעורבבים בטבלה אחת</li></ul></div>
+</section>
+
+<section class="slide">
+  <h2>שלוש תקלות שזה גורם</h2>
+  <div class="body"><div><table class="data" style="font-size:20px"><tr><th class="">OrderId</th><th class="">CustomerId</th><th class="">Customer</th><th class="">Phone</th><th class="">Products</th></tr><tr class=""><td class="">10</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td><td class="">Pen, Notebook</td></tr><tr class=""><td class="">11</td><td class="">2</td><td class="">Yossi</td><td class="">052-2222222</td><td class="">Pen</td></tr><tr class=""><td class="">12</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td><td class="">Mouse</td></tr></table></div><table style="margin-top:24px"><tr><th>פעולה</th><th>מה משתבש</th></tr><tr><td><b>עדכון</b></td><td>הטלפון של Dana השתנה. צריך לתקן בכל השורות, ואם שוכחים אחת יש שני מספרים שונים</td></tr><tr><td><b>הוספה</b></td><td>יש לקוח חדש שעוד לא הזמין. אין איפה לרשום אותו בלי להמציא הזמנה</td></tr><tr><td><b>מחיקה</b></td><td>מוחקים את הזמנה 11, ויחד איתה נעלם הטלפון של Yossi</td></tr></table></div>
+</section>
+
+<section class="slide">
+  <h2>אז מה זה נרמול?</h2>
+  <div class="body"><p class="big"><b>נרמול</b> הוא פירוק של טבלה גדולה לכמה טבלאות קטנות, כך שכל פרט מידע נשמר במקום אחד בלבד.</p><div class="flow" style="margin-top:26px"><div class="card"><h3>צורה ראשונה</h3><bdi>1NF</bdi><br>ערך אחד בכל תא</div><span class="arr">←</span><div class="card"><h3>צורה שנייה</h3><bdi>2NF</bdi><br>תלות בכל המפתח</div><span class="arr">←</span><div class="card last"><h3>צורה שלישית</h3><bdi>3NF</bdi><br>תלות רק במפתח</div></div><p class="muted" style="margin-top:26px">כל צורה כוללת גם את הדרישות של הצורה שלפניה.</p></div>
+</section>
+
+<section class="slide">
+  <h2>צורה ראשונה: ערך אחד בכל תא</h2>
+  <div class="body"><p>במקום <code>Pen, Notebook</code> בתא אחד, כל מוצר מקבל שורה. המפתח הוא <code>OrderId</code> ו-<code>ProductId</code> יחד.</p><div><table class="data" style="font-size:19px"><tr><th class="pk">OrderId</th><th class="pk">ProductId</th><th class="">Quantity</th><th class="">Product</th><th class="">Price</th><th class="">CustomerId</th><th class="">Customer</th><th class="">Phone</th></tr><tr class=""><td class="pk">10</td><td class="pk">4</td><td class="">2</td><td class="">Pen</td><td class="">5</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td></tr><tr class=""><td class="pk">10</td><td class="pk">2</td><td class="">1</td><td class="">Notebook</td><td class="">12</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td></tr><tr class=""><td class="pk">11</td><td class="pk">4</td><td class="">5</td><td class="">Pen</td><td class="">5</td><td class="">2</td><td class="">Yossi</td><td class="">052-2222222</td></tr><tr class=""><td class="pk">12</td><td class="pk">5</td><td class="">1</td><td class="">Mouse</td><td class="">60</td><td class="">1</td><td class="">Dana</td><td class="">050-1111111</td></tr></table></div><p class="tip">התאים תקינים, אבל עדיין יש הרבה חזרות. איפה?<span class="frag"> בשם המוצר ובמחיר, ובשם הלקוח ובטלפון.</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>צורה שנייה: תלות בכל המפתח</h2>
+  <div class="body"><p>שם המוצר והמחיר תלויים רק ב-<code>ProductId</code>. פרטי הלקוח תלויים רק ב-<code>OrderId</code>. מוציאים כל קבוצה לטבלה משלה.</p><div class="three wide"><div><div class="cap"><bdi>OrderItems</bdi></div><table class="data" style="font-size:18px"><tr><th class="pk">OrderId</th><th class="pk">ProductId</th><th class="">Quantity</th></tr><tr class=""><td class="pk">10</td><td class="pk">4</td><td class="">2</td></tr><tr class=""><td class="pk">10</td><td class="pk">2</td><td class="">1</td></tr><tr class=""><td class="pk">11</td><td class="pk">4</td><td class="">5</td></tr><tr class=""><td class="pk">12</td><td class="pk">5</td><td class="">1</td></tr></table></div><div><div class="cap"><bdi>Products</bdi></div><table class="data" style="font-size:18px"><tr><th class="pk">ProductId</th><th class="">Product</th><th class="">Price</th></tr><tr class=""><td class="pk">2</td><td class="">Notebook</td><td class="">12</td></tr><tr class=""><td class="pk">4</td><td class="">Pen</td><td class="">5</td></tr><tr class=""><td class="pk">5</td><td class="">Mouse</td><td class="">60</td></tr></table></div><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:18px"><tr><th class="pk">OrderId</th><th class="">CustomerId</th><th class="">Customer</th><th class="">Phone</th></tr><tr class=""><td class="pk">10</td><td class="">1</td><td class="bad">Dana</td><td class="bad">050-1111111</td></tr><tr class=""><td class="pk">11</td><td class="">2</td><td class="">Yossi</td><td class="">052-2222222</td></tr><tr class=""><td class="pk">12</td><td class="">1</td><td class="bad">Dana</td><td class="bad">050-1111111</td></tr></table></div></div><p class="tip">איפה עוד נשארה חזרה?<span class="frag"> ב-<code>Orders</code>: השם והטלפון של Dana.</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>צורה שלישית: תלות רק במפתח</h2>
+  <div class="body"><p>הטלפון תלוי בלקוח, ולא בהזמנה. לכן הוא עובר לטבלה של הלקוחות.</p><div class="cols"><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:25px"><tr><th class="pk">OrderId</th><th class="col">CustomerId</th></tr><tr class=""><td class="pk">10</td><td class="col">1</td></tr><tr class=""><td class="pk">11</td><td class="col">2</td></tr><tr class=""><td class="pk">12</td><td class="col">1</td></tr></table></div><div><div class="cap"><bdi>Customers</bdi></div><table class="data" style="font-size:25px"><tr><th class="pk">CustomerId</th><th class="">Name</th><th class="">Phone</th></tr><tr class=""><td class="pk">1</td><td class="">Dana</td><td class="">050-1111111</td></tr><tr class=""><td class="pk">2</td><td class="">Yossi</td><td class="">052-2222222</td></tr></table></div></div><p class="key">עכשיו הטלפון של Dana כתוב פעם אחת. משנים במקום אחד, וכל ההזמנות מעודכנות.</p></div>
+</section>
+
+<section class="slide">
+  <h2>התוצאה: טבלה אחת הפכה לארבע</h2>
+  <div class="body"><div class="four"><div class="card"><h3><bdi>Customers</bdi></h3><span class="f pk">CustomerId</span><span class="f">Name</span><span class="f">Phone</span></div><div class="card"><h3><bdi>Orders</bdi></h3><span class="f pk">OrderId</span><span class="f col">CustomerId</span></div><div class="card"><h3><bdi>OrderItems</bdi></h3><span class="f pk">OrderId</span><span class="f pk">ProductId</span><span class="f">Quantity</span></div><div class="card"><h3><bdi>Products</bdi></h3><span class="f pk">ProductId</span><span class="f">Name</span><span class="f">Price</span></div></div><p style="margin-top:22px"><span class="f in pk">כתום</span> מפתח ראשי &nbsp; <span class="f in col">סגול</span> מפתח זר. ב-<code>OrderItems</code> שתי עמודות המפתח הן גם מפתחות זרים.</p><p class="key">שלוש התקלות נפתרו: מעדכנים במקום אחד, מוסיפים לקוח בלי הזמנה, ומוחקים הזמנה בלי לאבד את הלקוח.</p></div>
+</section>
+
+<section class="slide">
+  <h2>תרגול: מה צריך לתקן כאן?</h2>
+  <div class="body"><div><div class="cap"><bdi>Students</bdi></div><table class="data" style="font-size:23px"><tr><th class="">StudentId</th><th class="">Name</th><th class="">ClassId</th><th class="">Teacher</th><th class="">Clubs</th></tr><tr class=""><td class="">1</td><td class="">Noa</td><td class="">11</td><td class="">Levi</td><td class="">Chess, Music</td></tr><tr class=""><td class="">2</td><td class="">Adam</td><td class="">11</td><td class="">Levi</td><td class="">Music</td></tr><tr class=""><td class="">3</td><td class="">Maya</td><td class="">12</td><td class="">Cohen</td><td class="">Chess</td></tr></table></div><ol style="margin-top:24px"><li class="frag">בעמודה <code>Clubs</code> יש כמה ערכים בתא, ולכן צריך טבלת חוגים וטבלה מקשרת</li><li class="frag">שם המורה תלוי בכיתה ולא בתלמיד, ולכן הוא עובר לטבלת כיתות</li></ol><p class="key frag" style="margin-top:8px">מתקבלות ארבע טבלאות: <code>Students</code> <code>Classes</code> <code>Clubs</code> <code>StudentClubs</code></p></div>
+</section>
+
+<section class="slide">
+  <h2>עכשיו תורכם</h2>
+  <div class="body"><ol class="big"><li>רשמו את כל המידע שהאתר שלכם צריך לשמור</li><li>חלקו אותו לטבלאות. כל טבלה מתארת דבר אחד</li><li>סמנו מפתח ראשי בכל טבלה</li><li>סמנו מפתחות זרים, וכתבו איזה סוג קשר יש בין הטבלאות</li><li>בדקו: ערך אחד בכל תא, ושום פרט לא כתוב פעמיים</li></ol></div>
+</section>
+
+<section class="slide">
+  <h2>סיכום</h2>
+  <div class="body"><div class="cols" style="align-items:start"><table><tr><th>מושג</th><th>במשפט אחד</th></tr><tr><td>שורה</td><td>פריט אחד</td></tr><tr><td>עמודה</td><td>פרט שיש לכל פריט</td></tr><tr><td>מפתח ראשי</td><td>מזהה שורה אחת</td></tr><tr><td>מפתח זר</td><td>מצביע לטבלה אחרת</td></tr><tr><td>טבלה מקשרת</td><td>לקשר רבים לרבים</td></tr></table><table><tr><th>צורה</th><th>מה בודקים</th></tr><tr><td><bdi>1NF</bdi></td><td>ערך אחד בכל תא</td></tr><tr><td><bdi>2NF</bdi></td><td>תלות בכל המפתח, לא בחלק ממנו</td></tr><tr><td><bdi>3NF</bdi></td><td>תלות רק במפתח, לא בעמודה אחרת</td></tr></table></div><p class="key"><b>לפני שיוצאים:</b> מה ההבדל בין מפתח ראשי למפתח זר?</p></div>
+</section>
+
+</main>
+
+<nav id="bar" aria-label="ניווט במצגת"><button id="next" aria-label="השקף הבא">◀</button><span id="num"></span><button id="prev" aria-label="השקף הקודם">▶</button><button id="full" aria-label="מסך מלא">⛶</button></nav>
+
+<script>
+  const stage = document.getElementById("stage");
+  const slides = [...document.querySelectorAll(".slide")];
+  let current = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = `scale(${s}) translate(-50%,-50%)`;
+  }
+  function show(i, all) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => s.classList.toggle("on", n === current));
+    slides[current].querySelectorAll(".frag").forEach(f => f.classList.toggle("show", !!all));
+    document.getElementById("num").textContent = (current + 1) + " / " + slides.length;
+    history.replaceState(null, "", "#" + (current + 1));
+  }
+  function next() {
+    const hidden = slides[current].querySelector(".frag:not(.show)");
+    if (hidden) { hidden.classList.add("show"); }
+    else if (current < slides.length - 1) { show(current + 1); }
+  }
+  function prev() { if (current > 0) { show(current - 1, true); } }
+  function full() {
+    if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }
+  }
+
+  addEventListener("keydown", e => {
+    if (["ArrowLeft", "ArrowDown", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
+    else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); next(); }
+    else if (["ArrowRight", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { show(0); }
+    else if (e.key === "End") { show(slides.length - 1); }
+    else if (e.key === "f" || e.key === "F" || e.key === "כ") { full(); }
+  });
+  stage.addEventListener("click", next);
+  document.getElementById("next").onclick = next;
+  document.getElementById("prev").onclick = prev;
+  document.getElementById("full").onclick = full;
+  addEventListener("resize", fit);
+  addEventListener("hashchange", () => show((parseInt(location.hash.slice(1)) || 1) - 1));
+  fit();
+  show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
