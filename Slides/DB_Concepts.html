@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מצגת: בסיסי נתונים, מושגים ונרמול</title>
+<title>מצגת: בסיסי נתונים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -83,7 +83,7 @@ table.data td.bad{background:#fde7e4}
 <body>
 <main id="stage">
 
-<section class="slide title"><h1>בסיסי נתונים</h1><p>מושגי יסוד ונרמול</p></section>
+<section class="slide title"><h1>בסיסי נתונים</h1><p>מושגים, נרמול, שרטוט, מימוש ושאילתות</p></section>
 
 <section class="slide">
   <h2>מה קורה למידע כשהתוכנית נסגרת?</h2>
@@ -119,7 +119,7 @@ table.data td.bad{background:#fde7e4}
 
 <section class="slide">
   <h2>מפתח זר: קישור בין טבלאות</h2>
-  <div class="body"><div class="cols"><div><div class="cap"><bdi>Customers</bdi></div><table class="data" style="font-size:26px"><tr><th class="pk">CustomerId</th><th class="">Name</th></tr><tr class=""><td class="pk">1</td><td class="">Dana</td></tr><tr class=""><td class="pk">2</td><td class="">Yossi</td></tr></table></div><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:22px"><tr><th class="pk">OrderId</th><th class="col">CustomerId</th><th class="">Date</th></tr><tr class=""><td class="pk">10</td><td class="col">1</td><td class="">2026-12-01</td></tr><tr class=""><td class="pk">11</td><td class="col">2</td><td class="">2026-12-03</td></tr><tr class=""><td class="pk">12</td><td class="col">1</td><td class="">2026-12-08</td></tr></table></div></div><p class="key">ב-<code>Orders</code> לא כותבים את שם הלקוח, אלא רק את המספר שלו. העמודה <code>CustomerId</code> היא <b>מפתח זר</b> <bdi>(Foreign Key)</bdi>: היא מצביעה על המפתח הראשי של טבלה אחרת.</p><p class="tip" style="margin-top:14px">של מי הזמנה 12?<span class="frag"> של Dana, כי <code>CustomerId</code> שווה 1.</span></p></div>
+  <div class="body"><div class="cols"><div><div class="cap"><bdi>Customers</bdi></div><table class="data" style="font-size:26px"><tr><th class="pk">CustomerId</th><th class="">Name</th></tr><tr class=""><td class="pk">1</td><td class="">Dana</td></tr><tr class=""><td class="pk">2</td><td class="">Yossi</td></tr></table></div><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:22px"><tr><th class="pk">OrderId</th><th class="col">CustomerId</th><th class="">OrderDate</th></tr><tr class=""><td class="pk">10</td><td class="col">1</td><td class="">2026-12-01</td></tr><tr class=""><td class="pk">11</td><td class="col">2</td><td class="">2026-12-03</td></tr><tr class=""><td class="pk">12</td><td class="col">1</td><td class="">2026-12-08</td></tr></table></div></div><p class="key">ב-<code>Orders</code> לא כותבים את שם הלקוח, אלא רק את המספר שלו. העמודה <code>CustomerId</code> היא <b>מפתח זר</b> <bdi>(Foreign Key)</bdi>: היא מצביעה על המפתח הראשי של טבלה אחרת.</p><p class="tip" style="margin-top:14px">של מי הזמנה 12?<span class="frag"> של Dana, כי <code>CustomerId</code> שווה 1.</span></p></div>
 </section>
 
 <section class="slide">
@@ -129,7 +129,7 @@ table.data td.bad{background:#fde7e4}
 
 <section class="slide">
   <h2>רבים לרבים: צריך טבלה מקשרת</h2>
-  <div class="body"><div class="three"><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:20px"><tr><th class="pk">OrderId</th><th class="">Date</th></tr><tr class=""><td class="pk">10</td><td class="">2026-12-01</td></tr><tr class=""><td class="pk">11</td><td class="">2026-12-03</td></tr></table></div><div><div class="cap"><bdi>OrderItems</bdi></div><table class="data" style="font-size:20px"><tr><th class="col">OrderId</th><th class="col">ProductId</th><th class="">Quantity</th></tr><tr class=""><td class="col">10</td><td class="col">4</td><td class="">2</td></tr><tr class=""><td class="col">10</td><td class="col">2</td><td class="">1</td></tr><tr class=""><td class="col">11</td><td class="col">4</td><td class="">5</td></tr></table></div><div><div class="cap"><bdi>Products</bdi></div><table class="data" style="font-size:20px"><tr><th class="pk">ProductId</th><th class="">Name</th></tr><tr class=""><td class="pk">2</td><td class="">Notebook</td></tr><tr class=""><td class="pk">4</td><td class="">Pen</td></tr></table></div></div><p class="key">כל שורה בטבלה המקשרת אומרת: המוצר הזה נמצא בהזמנה הזאת. שני המפתחות הזרים יחד הם המפתח הראשי שלה. זה נקרא <b>מפתח מורכב</b>.</p></div>
+  <div class="body"><div class="three"><div><div class="cap"><bdi>Orders</bdi></div><table class="data" style="font-size:20px"><tr><th class="pk">OrderId</th><th class="">OrderDate</th></tr><tr class=""><td class="pk">10</td><td class="">2026-12-01</td></tr><tr class=""><td class="pk">11</td><td class="">2026-12-03</td></tr></table></div><div><div class="cap"><bdi>OrderItems</bdi></div><table class="data" style="font-size:20px"><tr><th class="col">OrderId</th><th class="col">ProductId</th><th class="">Quantity</th></tr><tr class=""><td class="col">10</td><td class="col">4</td><td class="">2</td></tr><tr class=""><td class="col">10</td><td class="col">2</td><td class="">1</td></tr><tr class=""><td class="col">11</td><td class="col">4</td><td class="">5</td></tr></table></div><div><div class="cap"><bdi>Products</bdi></div><table class="data" style="font-size:20px"><tr><th class="pk">ProductId</th><th class="">Name</th></tr><tr class=""><td class="pk">2</td><td class="">Notebook</td></tr><tr class=""><td class="pk">4</td><td class="">Pen</td></tr></table></div></div><p class="key">כל שורה בטבלה המקשרת אומרת: המוצר הזה נמצא בהזמנה הזאת. שני המפתחות הזרים יחד הם המפתח הראשי שלה. זה נקרא <b>מפתח מורכב</b>.</p></div>
 </section>
 
 <section class="slide title"><p class="part">חלק 2</p><h1>נרמול</h1><p>מסדרים את הטבלאות כך שכל פרט נשמר פעם אחת</p></section>
@@ -174,14 +174,138 @@ table.data td.bad{background:#fde7e4}
   <div class="body"><div><div class="cap"><bdi>Students</bdi></div><table class="data" style="font-size:23px"><tr><th class="">StudentId</th><th class="">Name</th><th class="">ClassId</th><th class="">Teacher</th><th class="">Clubs</th></tr><tr class=""><td class="">1</td><td class="">Noa</td><td class="">11</td><td class="">Levi</td><td class="">Chess, Music</td></tr><tr class=""><td class="">2</td><td class="">Adam</td><td class="">11</td><td class="">Levi</td><td class="">Music</td></tr><tr class=""><td class="">3</td><td class="">Maya</td><td class="">12</td><td class="">Cohen</td><td class="">Chess</td></tr></table></div><ol style="margin-top:24px"><li class="frag">בעמודה <code>Clubs</code> יש כמה ערכים בתא, ולכן צריך טבלת חוגים וטבלה מקשרת</li><li class="frag">שם המורה תלוי בכיתה ולא בתלמיד, ולכן הוא עובר לטבלת כיתות</li></ol><p class="key frag" style="margin-top:8px">מתקבלות ארבע טבלאות: <code>Students</code> <code>Classes</code> <code>Clubs</code> <code>StudentClubs</code></p></div>
 </section>
 
+<section class="slide title"><p class="part">חלק 3</p><h1>שרטוט בסיס הנתונים</h1><p>ציור אחד שמראה את כל הטבלאות ואת הקשרים ביניהן</p></section>
+
 <section class="slide">
-  <h2>עכשיו תורכם</h2>
-  <div class="body"><ol class="big"><li>רשמו את כל המידע שהאתר שלכם צריך לשמור</li><li>חלקו אותו לטבלאות. כל טבלה מתארת דבר אחד</li><li>סמנו מפתח ראשי בכל טבלה</li><li>סמנו מפתחות זרים, וכתבו איזה סוג קשר יש בין הטבלאות</li><li>בדקו: ערך אחד בכל תא, ושום פרט לא כתוב פעמיים</li></ol></div>
+  <h2>כך נראה שרטוט של בסיס נתונים</h2>
+  <div class="body"><svg viewBox="0 0 1136 226" style="width:100%;display:block;direction:ltr" font-family="JetBrains Mono,Consolas,monospace" role="img" aria-label="שרטוט: לקוח אחד להרבה הזמנות, והזמנות ומוצרים מקושרים דרך OrderItems"><path d="M224 95H264V139H304" fill="none" stroke="#14b8a6" stroke-width="4"/><text x="232" y="85" font-size="24" font-weight="700" fill="#0f766e">1</text><text x="296" y="129" text-anchor="end" font-size="24" font-weight="700" fill="#0f766e">N</text><path d="M528 95H568V95H608" fill="none" stroke="#14b8a6" stroke-width="4"/><text x="536" y="85" font-size="24" font-weight="700" fill="#0f766e">1</text><text x="600" y="85" text-anchor="end" font-size="24" font-weight="700" fill="#0f766e">N</text><path d="M832 139H872V95H912" fill="none" stroke="#14b8a6" stroke-width="4"/><text x="840" y="129" font-size="24" font-weight="700" fill="#0f766e">N</text><text x="904" y="85" text-anchor="end" font-size="24" font-weight="700" fill="#0f766e">1</text><rect x="0" y="20" width="224" height="192" rx="12" fill="#fff" stroke="#5b4bdb" stroke-width="3"/><path d="M0 68V32a12 12 0 0 1 12-12h200a12 12 0 0 1 12 12v36z" fill="#5b4bdb"/><text x="112" y="52" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">Customers</text><rect x="8" y="76" width="208" height="38" rx="7" fill="#fff3da"/><text x="18" y="102" font-size="20" fill="#1b1f3b">CustomerId</text><text x="208" y="101" text-anchor="end" font-size="15" font-weight="700" fill="#5d647f">PK</text><text x="18" y="146" font-size="20" fill="#1b1f3b">Name</text><text x="18" y="190" font-size="20" fill="#1b1f3b">Phone</text><rect x="304" y="20" width="224" height="192" rx="12" fill="#fff" stroke="#5b4bdb" stroke-width="3"/><path d="M304 68V32a12 12 0 0 1 12-12h200a12 12 0 0 1 12 12v36z" fill="#5b4bdb"/><text x="416" y="52" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">Orders</text><rect x="312" y="76" width="208" height="38" rx="7" fill="#fff3da"/><text x="322" y="102" font-size="20" fill="#1b1f3b">OrderId</text><text x="512" y="101" text-anchor="end" font-size="15" font-weight="700" fill="#5d647f">PK</text><rect x="312" y="120" width="208" height="38" rx="7" fill="#ece9fd"/><text x="322" y="146" font-size="20" fill="#1b1f3b">CustomerId</text><text x="512" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#5d647f">FK</text><text x="322" y="190" font-size="20" fill="#1b1f3b">OrderDate</text><rect x="608" y="20" width="224" height="192" rx="12" fill="#fff" stroke="#5b4bdb" stroke-width="3"/><path d="M608 68V32a12 12 0 0 1 12-12h200a12 12 0 0 1 12 12v36z" fill="#5b4bdb"/><text x="720" y="52" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">OrderItems</text><rect x="616" y="76" width="208" height="38" rx="7" fill="#fff3da"/><text x="626" y="102" font-size="20" fill="#1b1f3b">OrderId</text><text x="816" y="101" text-anchor="end" font-size="15" font-weight="700" fill="#5d647f">PK FK</text><rect x="616" y="120" width="208" height="38" rx="7" fill="#fff3da"/><text x="626" y="146" font-size="20" fill="#1b1f3b">ProductId</text><text x="816" y="145" text-anchor="end" font-size="15" font-weight="700" fill="#5d647f">PK FK</text><text x="626" y="190" font-size="20" fill="#1b1f3b">Quantity</text><rect x="912" y="20" width="224" height="192" rx="12" fill="#fff" stroke="#5b4bdb" stroke-width="3"/><path d="M912 68V32a12 12 0 0 1 12-12h200a12 12 0 0 1 12 12v36z" fill="#5b4bdb"/><text x="1024" y="52" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">Products</text><rect x="920" y="76" width="208" height="38" rx="7" fill="#fff3da"/><text x="930" y="102" font-size="20" fill="#1b1f3b">ProductId</text><text x="1120" y="101" text-anchor="end" font-size="15" font-weight="700" fill="#5d647f">PK</text><text x="930" y="146" font-size="20" fill="#1b1f3b">Name</text><text x="930" y="190" font-size="20" fill="#1b1f3b">Price</text></svg><p class="key"><b>איך קוראים את זה:</b> לקוח אחד <bdi>(1)</bdi>, הרבה הזמנות <bdi>(N)</bdi>. הזמנות ומוצרים הם רבים לרבים, ולכן הם מחוברים דרך הטבלה המקשרת <code>OrderItems</code>.</p><p class="muted" style="margin:16px 0 0">הוספנו ל-<code>Orders</code> גם עמודה של תאריך ההזמנה.</p></div>
+</section>
+
+<section class="slide">
+  <h2>איך משרטטים: חמישה צעדים</h2>
+  <div class="body"><ol><li>מציירים מלבן לכל טבלה, וכותבים בראשו את שם הטבלה</li><li>כותבים במלבן את כל העמודות</li><li>מסמנים <code>PK</code> ליד המפתח הראשי, ו-<code>FK</code> ליד כל מפתח זר</li><li>מותחים קו מכל מפתח זר אל הטבלה שהוא מצביע עליה</li><li>כותבים <code>1</code> בצד של האחד, ו-<code>N</code> בצד של הרבים</li></ol><p class="key">אפשר לשרטט על דף, ב-<bdi>draw.io</bdi> או ב-<bdi>MySQL Workbench</bdi>. בטבלה מקשרת יש תמיד שני קווים, וה-<code>N</code> נמצא בצד שלה.</p></div>
+</section>
+
+<section class="slide title"><p class="part">חלק 4</p><h1>מימוש ב-<bdi>MySQL</bdi></h1><p>הופכים את השרטוט לטבלאות אמיתיות</p></section>
+
+<section class="slide">
+  <h2>יוצרים מסד וטבלה ראשונה</h2>
+  <div class="body"><div class="cols" style="grid-template-columns:1.4fr 1fr"><pre style="font-size:21px"><b>CREATE DATABASE</b> ShopDB;
+<b>USE</b> ShopDB;
+
+<b>CREATE TABLE</b> Customers (
+  CustomerId INT <i>AUTO_INCREMENT</i> <i>PRIMARY KEY</i>,
+  Name VARCHAR(100) <i>NOT NULL</i>,
+  Phone VARCHAR(20)
+);</pre><ul><li><code>USE</code> בוחר באיזה מסד עובדים</li><li><code>AUTO_INCREMENT</code> ממספר את השורות לבד</li><li><code>PRIMARY KEY</code> הוא המפתח הראשי</li><li><code>NOT NULL</code> אומר שחובה למלא</li></ul></div></div>
+</section>
+
+<section class="slide">
+  <h2>מפתח זר בקוד: <bdi>FOREIGN KEY</bdi></h2>
+  <div class="body"><pre><b>CREATE TABLE</b> Orders (
+  OrderId INT <i>AUTO_INCREMENT</i> <i>PRIMARY KEY</i>,
+  CustomerId INT <i>NOT NULL</i>,
+  OrderDate DATE,
+  <i>FOREIGN KEY</i> (CustomerId) <i>REFERENCES</i> Customers(CustomerId)
+);</pre><p class="key">השורה האחרונה אומרת: הערך ב-<code>CustomerId</code> חייב להיות קיים בטבלה <code>Customers</code>. המסד לא ייתן לרשום הזמנה ללקוח שלא קיים.</p></div>
+</section>
+
+<section class="slide">
+  <h2>הטבלה המקשרת בקוד</h2>
+  <div class="body"><div class="cols" style="align-items:stretch"><pre style="font-size:21px"><b>CREATE TABLE</b> Products (
+  ProductId INT <i>AUTO_INCREMENT</i>
+            <i>PRIMARY KEY</i>,
+  Name VARCHAR(100) <i>NOT NULL</i>,
+  Price INT
+);</pre><pre style="font-size:21px"><b>CREATE TABLE</b> OrderItems (
+  OrderId INT,
+  ProductId INT,
+  Quantity INT,
+  <i>PRIMARY KEY</i> (OrderId, ProductId),
+  <i>FOREIGN KEY</i> (OrderId)
+    <i>REFERENCES</i> Orders(OrderId),
+  <i>FOREIGN KEY</i> (ProductId)
+    <i>REFERENCES</i> Products(ProductId)
+);</pre></div><p class="tip"><b>הסדר חשוב:</b> קודם יוצרים את הטבלאות שמצביעים עליהן, ורק אחריהן את הטבלאות עם המפתחות הזרים. הטבלה המקשרת נוצרת אחרונה.</p></div>
+</section>
+
+<section class="slide title"><p class="part">חלק 5</p><h1>שאילתות</h1><p>הוספה, שליפה, עדכון, מחיקה ומיזוג</p></section>
+
+<section class="slide">
+  <h2>ארבע הפעולות הבסיסיות: <bdi>CRUD</bdi></h2>
+  <div class="body"><table><tr><th>האות</th><th>הפעולה</th><th>הפקודה</th></tr><tr><td><bdi><b>C</b>reate</bdi></td><td>הוספת שורה</td><td><code>INSERT</code></td></tr><tr><td><bdi><b>R</b>ead</bdi></td><td>שליפת שורות</td><td><code>SELECT</code></td></tr><tr><td><bdi><b>U</b>pdate</bdi></td><td>עדכון שורה קיימת</td><td><code>UPDATE</code></td></tr><tr><td><bdi><b>D</b>elete</bdi></td><td>מחיקת שורה</td><td><code>DELETE</code></td></tr></table><p class="key">כמעט כל דף באתר משתמש באחת מהן. למשל, דף הרשמה מבצע <code>INSERT</code>.</p></div>
+</section>
+
+<section class="slide">
+  <h2>הוספה: <bdi>INSERT</bdi></h2>
+  <div class="body"><pre style="font-size:19px"><b>INSERT INTO</b> Customers (Name, Phone)
+<b>VALUES</b> ('Dana', '050-1111111'), ('Yossi', '052-2222222');
+
+<b>INSERT INTO</b> Products (Name, Price)
+<b>VALUES</b> ('Backpack', 120), ('Notebook', 12), ('Headphones', 150),
+       ('Pen', 5), ('Mouse', 60);
+
+<b>INSERT INTO</b> Orders (OrderId, CustomerId, OrderDate)
+<b>VALUES</b> (10, 1, '2026-12-01'), (11, 2, '2026-12-03'), (12, 1, '2026-12-08');
+
+<b>INSERT INTO</b> OrderItems (OrderId, ProductId, Quantity)
+<b>VALUES</b> (10, 4, 2), (10, 2, 1), (11, 4, 5), (12, 5, 1);</pre><p class="tip" style="margin-top:16px;font-size:25px">טקסט ותאריך בין גרשים בודדים, מספר בלי גרשים. קודם לקוחות ומוצרים, אחר כך הזמנות, ובסוף הטבלה המקשרת.</p></div>
+</section>
+
+<section class="slide">
+  <h2>שליפה: <bdi>SELECT</bdi></h2>
+  <div class="body"><div class="cols"><div><pre style="font-size:23px"><b>SELECT</b> * <b>FROM</b> Products;</pre><p style="margin:8px 0 16px">כל השורות וכל העמודות</p><pre style="font-size:23px"><b>SELECT</b> Name, Price
+<b>FROM</b> Products
+<b>WHERE</b> Price &lt; 100 AND Price > 10;</pre><p style="margin:8px 0 16px">סינון. מחברים תנאים עם <code>AND</code> (גם) או <code>OR</code></p><pre style="font-size:23px"><b>SELECT</b> * <b>FROM</b> Products
+<b>ORDER BY</b> Price <i>DESC</i>;</pre><p style="margin:8px 0 0">מיון מהגדול לקטן</p></div><div><p><b>מה תחזיר השאילתה השנייה?</b></p><div class="frag"><div><table class="data" style="font-size:24px"><tr><th class="">Name</th><th class="">Price</th></tr><tr><td class="">Notebook</td><td class="">12</td></tr><tr><td class="">Mouse</td><td class="">60</td></tr></table></div></div><p class="tip">ב-<bdi>C#</bdi> משווים עם <code>==</code>, וב-<bdi>SQL</bdi> עם <code>=</code> אחד.</p></div></div></div>
+</section>
+
+<section class="slide">
+  <h2>עדכון ומחיקה: <bdi>UPDATE</bdi> ו-<bdi>DELETE</bdi></h2>
+  <div class="body"><div class="cols" style="align-items:start"><div><pre><b>UPDATE</b> Products
+<b>SET</b> Price = 10
+<b>WHERE</b> ProductId = 2;</pre></div><div><pre><b>DELETE FROM</b> OrderItems
+<b>WHERE</b> OrderId = 12
+  AND ProductId = 5;</pre></div></div><p class="tip"><b>מה קורה אם שוכחים את <bdi>WHERE</bdi>?</b><span class="frag"> הפקודה חלה על כל הטבלה. לכן <bdi>Workbench</bdi> חוסם כברירת מחדל עדכון ומחיקה שאין בהם תנאי על המפתח.</span></p><p class="key" style="margin-top:14px">אי אפשר למחוק לקוח שיש לו הזמנות: המפתח הזר שומר עליהן. קודם מוחקים את מה שמצביע עליו.</p></div>
+</section>
+
+<section class="slide">
+  <h2>מיזוג: <bdi>JOIN</bdi></h2>
+  <div class="body"><p>ב-<code>Orders</code> יש רק מספר לקוח. כדי לראות גם את השם, ממזגים שתי טבלאות.</p><div class="cols" style="grid-template-columns:1.15fr 1fr"><pre style="font-size:23px"><b>SELECT</b> Orders.OrderId, Customers.Name
+<b>FROM</b> Orders
+<b>JOIN</b> Customers
+  <b>ON</b> Orders.CustomerId
+   = Customers.CustomerId
+<b>ORDER BY</b> Orders.OrderId;</pre><div class="frag"><div><table class="data" style="font-size:25px"><tr><th class="">OrderId</th><th class="">Name</th></tr><tr><td class="">10</td><td class="">Dana</td></tr><tr><td class="">11</td><td class="">Yossi</td></tr><tr><td class="">12</td><td class="">Dana</td></tr></table></div></div></div><p class="key">אחרי <code>ON</code> כותבים את החיבור: המפתח הזר שווה למפתח הראשי. אחרי <code>JOIN</code> אפשר להוסיף גם <code>WHERE</code> ו-<code>ORDER BY</code>.</p></div>
+</section>
+
+<section class="slide">
+  <h2>מיזוג דרך הטבלה המקשרת</h2>
+  <div class="body"><p>אילו מוצרים יש בכל הזמנה? עוברים דרך <code>OrderItems</code>, עם שני <code>JOIN</code>.</p><div class="cols" style="grid-template-columns:1.2fr 1fr"><pre style="font-size:21px"><b>SELECT</b> Orders.OrderId, Products.Name,
+       OrderItems.Quantity
+<b>FROM</b> Orders
+<b>JOIN</b> OrderItems
+  <b>ON</b> Orders.OrderId = OrderItems.OrderId
+<b>JOIN</b> Products
+  <b>ON</b> OrderItems.ProductId
+   = Products.ProductId
+<b>WHERE</b> Orders.OrderId = 10
+<b>ORDER BY</b> Products.Name;</pre><div class="frag"><div><table class="data" style="font-size:24px"><tr><th class="">OrderId</th><th class="">Name</th><th class="">Quantity</th></tr><tr><td class="">10</td><td class="">Notebook</td><td class="">1</td></tr><tr><td class="">10</td><td class="">Pen</td><td class="">2</td></tr></table></div></div></div><p class="tip" style="margin-top:20px">כמה <code>JOIN</code> צריך כדי לראות גם את שם הלקוח?<span class="frag"> עוד אחד, אל <code>Customers</code>.</span></p></div>
+</section>
+
+<section class="slide">
+  <h2>עכשיו תורכם: בסיס הנתונים של הפרויקט</h2>
+  <div class="body"><ol class="big"><li><b>תכנון מילולי:</b> טבלאות, עמודות, מפתחות וטבלה מקשרת</li><li><b>שרטוט:</b> כל הטבלאות והקשרים ביניהן</li><li><b>מימוש ב-<bdi>MySQL</bdi>:</b> יצירת הטבלאות והכנסת נתונים</li><li><b>שאילתות:</b> הוספה, שליפה, עדכון, מחיקה ומיזוג</li></ol><p class="key">כל ההוראות נמצאות בדף המטלה שבאתר הקורס.</p></div>
 </section>
 
 <section class="slide">
   <h2>סיכום</h2>
   <div class="body"><div class="cols" style="align-items:start"><table><tr><th>מושג</th><th>במשפט אחד</th></tr><tr><td>שורה</td><td>פריט אחד</td></tr><tr><td>עמודה</td><td>פרט שיש לכל פריט</td></tr><tr><td>מפתח ראשי</td><td>מזהה שורה אחת</td></tr><tr><td>מפתח זר</td><td>מצביע לטבלה אחרת</td></tr><tr><td>טבלה מקשרת</td><td>לקשר רבים לרבים</td></tr></table><table><tr><th>צורה</th><th>מה בודקים</th></tr><tr><td><bdi>1NF</bdi></td><td>ערך אחד בכל תא</td></tr><tr><td><bdi>2NF</bdi></td><td>תלות בכל המפתח, לא בחלק ממנו</td></tr><tr><td><bdi>3NF</bdi></td><td>תלות רק במפתח, לא בעמודה אחרת</td></tr></table></div><p class="key"><b>לפני שיוצאים:</b> מה ההבדל בין מפתח ראשי למפתח זר?</p></div>
+</section>
+
+<section class="slide">
+  <h2>סיכום הפקודות</h2>
+  <div class="body"><table><tr><th>מה רוצים לעשות</th><th>הפקודה</th></tr><tr><td>ליצור טבלה</td><td><code>CREATE TABLE</code></td></tr><tr><td>לקשר לטבלה אחרת</td><td><code>FOREIGN KEY ... REFERENCES</code></td></tr><tr><td>להוסיף שורות</td><td><code>INSERT INTO</code></td></tr><tr><td>לשלוף, לסנן ולמיין</td><td><code>SELECT</code> עם <code>WHERE</code> ו-<code>ORDER BY</code></td></tr><tr><td>לעדכן ולמחוק</td><td><code>UPDATE</code> ו-<code>DELETE</code>, תמיד עם <code>WHERE</code></td></tr><tr><td>למזג טבלאות</td><td><code>JOIN ... ON</code></td></tr></table></div>
 </section>
 
 </main>

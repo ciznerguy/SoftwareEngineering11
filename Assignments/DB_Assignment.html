@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מטלה: בסיס הנתונים של הפרויקט</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5b5b66; --line:#d9d9e0; --accent:#1f5fa8; --soft:#f4f6f9; --warn:#a8461f; --ok:#1a7f37; }
+  body { font-family: Arial, "Segoe UI", sans-serif; color:var(--ink); max-width:860px; line-height:1.7; font-size:16px; }
+  h1 { font-size:30px; margin:0 0 6px; line-height:1.3; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:22px; margin:40px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); color:var(--accent); }
+  h3 { font-size:18px; margin:22px 0 6px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:10px 0 18px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:right; vertical-align:top; }
+  th { background:var(--soft); }
+  table.fill td { height:36px; }
+  li { margin-bottom:6px; }
+  code { padding:1px 5px; border-radius:4px; direction:ltr; unicode-bidi:isolate; }
+  pre { direction:ltr; text-align:left; padding:14px; line-height:1.5; white-space:pre-wrap; }
+  .note { border-right:5px solid var(--warn); padding:10px 14px; margin:14px 0; }
+  .key { border:2px solid var(--accent); padding:12px 16px; margin:16px 0; }
+  .task { border:2px solid var(--ok); padding:12px 16px; margin:16px 0; }
+  .review { color:var(--muted); font-size:15px; margin:0 0 12px; }
+  ul.check { list-style:none; padding:0; }
+  ul.check li::before { content:"☐"; margin-inline-end:10px; font-size:18px; }
+  a { color:var(--accent); }
+  @media print { table, .note, .key, .task, pre { break-inside:avoid; } h2, h3 { break-after:avoid; } }
+</style>
+<link rel="stylesheet" href="../page.css">
+</head>
+<body>
+<p class="back"><a href="../index.html">→ חזרה לאתר הקורס</a></p>
+
+<h1>מטלה: בסיס הנתונים של הפרויקט</h1>
+<p class="sub">הנדסת תוכנה כיתה יא · יחידה 2</p>
+
+<div class="key"><b>מטרת המטלה:</b> לתכנן ולבנות את בסיס הנתונים של פרויקט המחצית. בסוף המטלה יהיה לפרויקט בסיס נתונים אמיתי ב-MySQL, עם נתונים ושאילתות שעובדות, ובהמשך האתר יתחבר אליו.</div>
+
+<div class="scroll"><table>
+  <tr><th>חלק</th><th>מה עושים</th><th>מה מגישים</th></tr>
+  <tr><td>1</td><td>תכנון מילולי</td><td>מסמך תכנון</td></tr>
+  <tr><td>2</td><td>שרטוט בסיס הנתונים</td><td>תמונה של השרטוט, בתוך מסמך התכנון</td></tr>
+  <tr><td>3</td><td>מימוש ב-MySQL</td><td>קובץ <code>database.sql</code></td></tr>
+  <tr><td>4</td><td>שאילתות</td><td>קובץ <code>queries.sql</code></td></tr>
+</table></div>
+
+<p>עובדים לפי הסדר. כל חלק נשען על החלק שלפניו, ולכן כדאי לבדוק אותו לפני שממשיכים. אם מגלים טעות בהמשך, מתקנים גם את החלקים הקודמים.</p>
+<p>כל הנושאים נמצאים ב<a href="../Slides/DB_Concepts.html">מצגת בסיסי נתונים</a>. בראש כל חלק כתוב לאילו שקפים לחזור.</p>
+
+<h2>חלק 1: תכנון מילולי</h2>
+<p class="review">לחזרה: מושגים, מפתחות וקשרים ב<a href="../Slides/DB_Concepts.html#6">שקפים 6 עד 11</a>, נרמול ב<a href="../Slides/DB_Concepts.html#13">שקפים 13 עד 20</a>.</p>
+
+<h3>1.1 תיאור הפרויקט</h3>
+<p>כתבו 3 עד 5 משפטים: מי משתמש באתר, מה עושים בו, ואיזה מידע הוא צריך לשמור.</p>
+
+<h3>1.2 רשימת הטבלאות</h3>
+<p>כתבו את כל הטבלאות, ומשפט אחד על כל טבלה. צריך לפחות 3 טבלאות, ואחת מהן היא טבלה מקשרת.</p>
+<div class="scroll"><table class="fill">
+  <tr><th style="width:30%">שם הטבלה באנגלית</th><th>מה נשמר בה</th></tr>
+  <tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr>
+</table></div>
+
+<h3>1.3 העמודות של כל טבלה</h3>
+<p>מלאו טבלה כזאת לכל אחת מהטבלאות. שמות העמודות באנגלית.</p>
+<div class="scroll"><table class="fill">
+  <tr><th>שם העמודה</th><th>טיפוס</th><th>מפתח (ראשי, זר או ריק)</th><th>חובה למלא?</th><th>הסבר</th></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+
+<h3>1.4 מפתחות</h3>
+<ul>
+  <li><b>מפתח ראשי:</b> כתבו מה המפתח הראשי בכל טבלה, ולמה הוא מזהה שורה אחת בדיוק.</li>
+  <li><b>מפתח זר:</b> לכל מפתח זר כתבו על איזו טבלה ועל איזו עמודה הוא מצביע.</li>
+</ul>
+
+<h3>1.5 קשרים</h3>
+<p>כתבו משפט על כל קשר בין שתי טבלאות, וציינו אם הוא אחד לאחד, אחד לרבים או רבים לרבים. אפשר להשתמש בתבניות:</p>
+<div class="task"><b>אחד לרבים:</b> לכל ______ יכולים להיות הרבה ______, וכל ______ שייך ל______ אחד.<br><b>רבים לרבים:</b> לכל ______ יכולים להיות הרבה ______, ולכל ______ יכולים להיות הרבה ______.</div>
+
+<h3>1.6 הטבלה המקשרת</h3>
+<p>בחרו קשר של רבים לרבים בפרויקט, וענו:</p>
+<ol>
+  <li>אילו שתי טבלאות היא מקשרת?</li>
+  <li>למה הקשר ביניהן הוא רבים לרבים? כתבו דוגמה לכל כיוון.</li>
+  <li>מהם שני המפתחות הזרים שלה?</li>
+  <li>מה המפתח הראשי שלה?</li>
+  <li>האם צריך לשמור בה עוד מידע, למשל כמות או תאריך?</li>
+</ol>
+
+<h3>1.7 בדיקת נרמול</h3>
+<p>עברו על כל טבלה וענו על שלוש השאלות. אם התשובה לאחת מהן היא "לא", תקנו את התכנון.</p>
+<ol>
+  <li>האם יש ערך אחד בלבד בכל תא?</li>
+  <li>אם המפתח מורכב משתי עמודות: האם כל שאר העמודות תלויות בשתיהן יחד?</li>
+  <li>האם כל עמודה תלויה רק במפתח, ולא בעמודה אחרת?</li>
+</ol>
+
+<h2>חלק 2: שרטוט בסיס הנתונים</h2>
+<p class="review">לחזרה: <a href="../Slides/DB_Concepts.html#22">שקפים 22 ו-23</a>.</p>
+<p>שרטטו את כל הטבלאות מחלק 1 בשרטוט אחד. אפשר על דף, ב-draw.io או ב-MySQL Workbench. בשרטוט צריכים להופיע:</p>
+<ul>
+  <li>מלבן לכל טבלה, עם שם הטבלה וכל העמודות</li>
+  <li>סימון <code>PK</code> ליד כל מפתח ראשי, וסימון <code>FK</code> ליד כל מפתח זר</li>
+  <li>קו מכל מפתח זר אל הטבלה שהוא מצביע עליה</li>
+  <li>סוג הקשר על כל קו: <code>1</code> בצד של האחד, <code>N</code> בצד של הרבים</li>
+</ul>
+<div class="note"><b>שימו לב:</b> השמות בשרטוט צריכים להיות זהים לשמות בחלק 1. מהטבלה המקשרת יוצאים שני קווים.</div>
+
+<h2>חלק 3: מימוש ב-MySQL</h2>
+<p class="review">לחזרה: <a href="../Slides/DB_Concepts.html#25">שקפים 25 עד 27</a>, והוספת שורות ב<a href="../Slides/DB_Concepts.html#30">שקף 30</a>.</p>
+<p>כתבו את כל הקוד של החלק הזה בקובץ אחד בשם <code>database.sql</code>, בסדר הזה:</p>
+<ol>
+  <li>יצירת בסיס הנתונים ובחירה בו: <code>CREATE DATABASE</code> ו-<code>USE</code></li>
+  <li>יצירת הטבלאות שאין בהן מפתח זר</li>
+  <li>יצירת הטבלאות שיש בהן מפתח זר, עם <code>FOREIGN KEY</code></li>
+  <li>יצירת הטבלה המקשרת, עם מפתח ראשי שמורכב משתי עמודות ועם שני מפתחות זרים</li>
+  <li>הכנסת נתונים עם <code>INSERT</code>: לפחות 5 שורות בכל טבלה, ולפחות 8 שורות בטבלה המקשרת</li>
+</ol>
+<p>בכל טבלה צריכים להיות מפתח ראשי, טיפוס מתאים לכל עמודה, ו-<code>NOT NULL</code> בעמודות שחובה למלא.</p>
+<div class="note"><b>בדיקה:</b> הקובץ צריך לרוץ מההתחלה ועד הסוף בלי שגיאות. אם מתקבלת שגיאה על מפתח זר, בדקו את סדר יצירת הטבלאות ואת סדר הכנסת הנתונים.</div>
+
+<h2>חלק 4: שאילתות</h2>
+<p class="review">לחזרה: <a href="../Slides/DB_Concepts.html#29">שקפים 29 עד 34</a>.</p>
+<p>כתבו בקובץ <code>queries.sql</code> את 13 השאילתות האלה, על הטבלאות של הפרויקט:</p>
+<div class="scroll"><table>
+  <tr><th>סוג</th><th>מס'</th><th>מה השאילתה עושה</th></tr>
+  <tr><td rowspan="2"><b>הוספה</b><br><code>INSERT</code></td><td>1</td><td>מוסיפה שורה לאחת הטבלאות הראשיות</td></tr>
+  <tr><td>2</td><td>מוסיפה שורה לטבלה המקשרת</td></tr>
+  <tr><td rowspan="4"><b>שליפה</b><br><code>SELECT</code></td><td>3</td><td>מציגה את כל השורות של טבלה אחת</td></tr>
+  <tr><td>4</td><td>מציגה רק חלק מהעמודות, עם תנאי אחד ב-<code>WHERE</code></td></tr>
+  <tr><td>5</td><td>מסננת לפי שני תנאים, עם <code>AND</code> או <code>OR</code></td></tr>
+  <tr><td>6</td><td>ממיינת עם <code>ORDER BY</code></td></tr>
+  <tr><td rowspan="2"><b>עדכון</b><br><code>UPDATE</code></td><td>7</td><td>מעדכנת עמודה אחת בשורה אחת, לפי המפתח הראשי</td></tr>
+  <tr><td>8</td><td>מעדכנת שורה בטבלה אחרת, לפי המפתח הראשי</td></tr>
+  <tr><td rowspan="2"><b>מחיקה</b><br><code>DELETE</code></td><td>9</td><td>מוחקת שורה אחת מהטבלה המקשרת, לפי שני המפתחות</td></tr>
+  <tr><td>10</td><td>מוחקת שורה מטבלה אחרת, כזאת ששום שורה לא מצביעה עליה</td></tr>
+  <tr><td rowspan="3"><b>מיזוג</b><br><code>JOIN</code></td><td>11</td><td>ממזגת שתי טבלאות</td></tr>
+  <tr><td>12</td><td>ממזגת שלוש טבלאות, דרך הטבלה המקשרת</td></tr>
+  <tr><td>13</td><td>ממזגת טבלאות, וגם מסננת עם <code>WHERE</code> וממיינת עם <code>ORDER BY</code></td></tr>
+</table></div>
+<p>מעל כל שאילתה כתבו הערה עם המספר שלה, ומשפט אחד שמסביר על איזו שאלה היא עונה או מה היא משנה. כך זה נראה:</p>
+<pre>-- 4
+-- <bdi dir="rtl" style="font-family:Heebo,Arial,sans-serif">אילו מוצרים עולים פחות מ-50?</bdi>
+SELECT Name, Price FROM Products WHERE Price &lt; 50;</pre>
+<div class="note"><b>שימו לב:</b> כתבו שאילתות שהאתר באמת יצטרך. למשל, מה צריך להופיע בדף הראשי? מה המשתמש יחפש? אחרי כל הוספה, עדכון או מחיקה, הריצו <code>SELECT</code> ובדקו שהשינוי קרה.</div>
+
+<h2>לפני שמגישים</h2>
+<ul class="check">
+  <li>מסמך התכנון כולל את כל הסעיפים, 1.1 עד 1.7, ואת השרטוט</li>
+  <li>יש טבלה מקשרת, והיא מופיעה בתכנון, בשרטוט ובקוד</li>
+  <li>שמות הטבלאות והעמודות זהים בתכנון, בשרטוט ובקוד</li>
+  <li>הקובץ <code>database.sql</code> רץ בלי שגיאות</li>
+  <li>בקובץ <code>queries.sql</code> יש 13 שאילתות, עם הערה מעל כל אחת</li>
+  <li>לכל <code>UPDATE</code> ו-<code>DELETE</code> יש <code>WHERE</code></li>
+  <li>אפשר להסביר בעל פה כל טבלה וכל שאילתה</li>
+</ul>
+
+</body>
+</html>

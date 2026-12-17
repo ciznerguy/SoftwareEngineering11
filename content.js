@@ -53,6 +53,7 @@ const SITE = {
       buttons: [
         { text: "שיעור 1", link: "Lessons/Lesson_SQL_1.html", kind: "book" },
         { text: "מצגת", link: "Slides/DB_Concepts.html", kind: "slides" },
+        { text: "מטלה", link: "Assignments/DB_Assignment.html", kind: "task" },
       ],
     },
     {
